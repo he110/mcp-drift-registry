@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-11-29T07:36:34.935Z",
+    "at": "2026-11-29T20:38:01.572Z",
     "declaredUrl": "https://docs.fal.ai/mcp",
     "observedUrl": "https://fal.ai/docs/mcp",
     "urlMatchesDeclared": false,
@@ -120,7 +120,7 @@
   "toolCount": 3,
   "fingerprint": "ee5f2643471bc5d2",
   "lastGood": {
-    "at": "2026-11-29T07:36:34.935Z",
+    "at": "2026-11-29T20:38:01.572Z",
     "tools": [
       {
         "name": "query_docs_filesystem_fal",
@@ -215,15 +215,15 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-11-29T07:36:34.935Z",
-  "lastOkAt": "2026-11-29T07:36:34.935Z",
+  "lastCheckedAt": "2026-11-29T20:38:01.572Z",
+  "lastOkAt": "2026-11-29T20:38:01.572Z",
   "lastChangedAt": "2026-11-17T21:00:03.155Z",
   "changeCount": 5,
   "card": {
     "id": "fal-docs",
-    "cardUrl": "https://docs.fal.ai/.well-known/mcp/server-cards.json",
-    "at": "2026-11-29T07:36:34.935Z",
-    "cardPath": "/.well-known/mcp/server-cards.json",
+    "cardUrl": "https://docs.fal.ai/.well-known/mcp/server-card.json",
+    "at": "2026-11-29T20:38:01.572Z",
+    "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
     "card": {
@@ -294,15 +294,15 @@
       "toolCount": 3
     },
     "provenance": {
-      "at": "2026-11-29T07:36:34.935Z",
-      "declaredUrl": "https://docs.fal.ai/.well-known/mcp/server-cards.json",
-      "observedUrl": "https://fal.ai/docs/.well-known/mcp/server-cards.json",
+      "at": "2026-11-29T20:38:01.572Z",
+      "declaredUrl": "https://docs.fal.ai/.well-known/mcp/server-card.json",
+      "observedUrl": "https://fal.ai/docs/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": false,
       "redirected": true,
       "redirects": [
         {
           "status": 308,
-          "to": "https://fal.ai/docs/.well-known/mcp/server-cards.json",
+          "to": "https://fal.ai/docs/.well-known/mcp/server-card.json",
           "preservesMethod": true
         }
       ],
