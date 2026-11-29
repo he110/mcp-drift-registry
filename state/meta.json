@@ -1,18 +1,18 @@
 {
   "firstRunAt": "2026-09-09T10:24:48.004Z",
-  "lastRunAt": "2026-11-28T20:12:53.806Z",
-  "runs": 262,
+  "lastRunAt": "2026-11-29T07:36:34.935Z",
+  "runs": 263,
   "serversTotal": 79,
   "serversOk": 77,
   "serversUnstable": 0,
   "canary": {
     "url": "https://api.github.com/zen",
-    "lastCheckAt": "2026-11-28T20:12:53.806Z",
-    "lastChangeAt": "2026-11-28T20:12:53.806Z",
+    "lastCheckAt": "2026-11-29T07:36:34.935Z",
+    "lastChangeAt": "2026-11-29T07:36:34.935Z",
     "consecutiveNoChange": 0,
     "healthy": true,
     "error": null,
-    "fingerprint": "114b05943fd78f51"
+    "fingerprint": "4b835cae67beb745"
   },
   "origins": [
     {
@@ -21,11 +21,11 @@
       "status": "error",
       "error": "HTTP 530: {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/\",\"title\":\"Error 1016: Origin DNS error\",",
       "toolCount": 0,
-      "at": "2026-11-28T20:12:53.806Z",
+      "at": "2026-11-29T07:36:34.935Z",
       "since": "2026-09-09T15:51:10.225Z",
-      "consecutive": 249,
+      "consecutive": 250,
       "provenance": {
-        "at": "2026-11-28T20:12:53.806Z",
+        "at": "2026-11-29T07:36:34.935Z",
         "declaredUrl": "https://docs.mintlify.com/mcp",
         "observedUrl": "https://docs.mintlify.com/mcp",
         "urlMatchesDeclared": true,
