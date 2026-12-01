@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-11-30T08:34:27.804Z",
+    "at": "2026-12-01T02:22:59.640Z",
     "declaredUrl": "https://docs.merge.dev/mcp",
     "observedUrl": "https://docs.merge.dev/mcp",
     "urlMatchesDeclared": true,
@@ -23,9 +23,103 @@
   },
   "tools": [
     {
+      "name": "askDocs",
+      "title": null,
+      "description": "Ask a question about the documentation at https://docs.merge.dev. The site's AI assistant searches the docs and returns a written answer with source URLs. Slower than searchDocs; use it when you want an answer rather than results to read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The search query to run against the docs"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": {
+        "title": "Ask docs.merge.dev Docs",
+        "readOnlyHint": true
+      },
+      "schemaFingerprint": "7374986473c6433c"
+    },
+    {
+      "name": "fetchPage",
+      "title": null,
+      "description": "Read one page of the documentation at https://docs.merge.dev as markdown. Pass the url from searchDocs or keywordSearch verbatim, including the site's base path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Use the absolute `url` from searchDocs or keywordSearch verbatim, including the site's base path"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": {
+        "title": "Fetch a docs.merge.dev Docs page",
+        "readOnlyHint": true
+      },
+      "schemaFingerprint": "2a7ccc1f5da6d882"
+    },
+    {
+      "name": "keywordSearch",
+      "title": null,
+      "description": "Keyword search over the documentation at https://docs.merge.dev. Use a short task phrase or exact identifier. For natural-language questions, batch distinct terms in additionalQueries and set includeExcerpts to true to read the top matching passages and code examples. Cite the returned urls. If the excerpts lack key details, pass a result's url verbatim to fetchPage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A short phrase or exact identifier to look up in the docs"
+          },
+          "topK": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many results to return (default 8, max 20)"
+          },
+          "additionalQueries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 2,
+            "description": "Up to two other short queries. Try a different task phrase and exact names, endpoints, or parameter names if known."
+          },
+          "includeExcerpts": {
+            "type": "boolean",
+            "description": "Include longer excerpts and indexed code examples (when available) for up to the top three results"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": {
+        "title": "Keyword search docs.merge.dev Docs",
+        "readOnlyHint": true
+      },
+      "schemaFingerprint": "5dcf00c979075402"
+    },
+    {
       "name": "searchDocs",
       "title": null,
-      "description": "Search the documentation at https://docs.merge.dev. Returns relevant doc passages with source URLs.",
+      "description": "Search the documentation at https://docs.merge.dev. Returns ranked results with title, url, section anchor and a snippet, in rank order. Use fetchPage to read a result in full.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -54,15 +148,109 @@
       "schemaFingerprint": "b536d861e64684d6"
     }
   ],
-  "toolCount": 1,
-  "fingerprint": "57f8b52530b4c804",
+  "toolCount": 4,
+  "fingerprint": "6b63e9844e0194d3",
   "lastGood": {
-    "at": "2026-11-30T08:34:27.804Z",
+    "at": "2026-12-01T02:22:59.640Z",
     "tools": [
+      {
+        "name": "askDocs",
+        "title": null,
+        "description": "Ask a question about the documentation at https://docs.merge.dev. The site's AI assistant searches the docs and returns a written answer with source URLs. Slower than searchDocs; use it when you want an answer rather than results to read.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "The search query to run against the docs"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "annotations": {
+          "title": "Ask docs.merge.dev Docs",
+          "readOnlyHint": true
+        },
+        "schemaFingerprint": "7374986473c6433c"
+      },
+      {
+        "name": "fetchPage",
+        "title": null,
+        "description": "Read one page of the documentation at https://docs.merge.dev as markdown. Pass the url from searchDocs or keywordSearch verbatim, including the site's base path.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Use the absolute `url` from searchDocs or keywordSearch verbatim, including the site's base path"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "annotations": {
+          "title": "Fetch a docs.merge.dev Docs page",
+          "readOnlyHint": true
+        },
+        "schemaFingerprint": "2a7ccc1f5da6d882"
+      },
+      {
+        "name": "keywordSearch",
+        "title": null,
+        "description": "Keyword search over the documentation at https://docs.merge.dev. Use a short task phrase or exact identifier. For natural-language questions, batch distinct terms in additionalQueries and set includeExcerpts to true to read the top matching passages and code examples. Cite the returned urls. If the excerpts lack key details, pass a result's url verbatim to fetchPage.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "A short phrase or exact identifier to look up in the docs"
+            },
+            "topK": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "How many results to return (default 8, max 20)"
+            },
+            "additionalQueries": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "maxItems": 2,
+              "description": "Up to two other short queries. Try a different task phrase and exact names, endpoints, or parameter names if known."
+            },
+            "includeExcerpts": {
+              "type": "boolean",
+              "description": "Include longer excerpts and indexed code examples (when available) for up to the top three results"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "annotations": {
+          "title": "Keyword search docs.merge.dev Docs",
+          "readOnlyHint": true
+        },
+        "schemaFingerprint": "5dcf00c979075402"
+      },
       {
         "name": "searchDocs",
         "title": null,
-        "description": "Search the documentation at https://docs.merge.dev. Returns relevant doc passages with source URLs.",
+        "description": "Search the documentation at https://docs.merge.dev. Returns ranked results with title, url, section anchor and a snippet, in rank order. Use fetchPage to read a result in full.",
         "inputSchema": {
           "type": "object",
           "properties": {
@@ -91,24 +279,24 @@
         "schemaFingerprint": "b536d861e64684d6"
       }
     ],
-    "fingerprint": "57f8b52530b4c804",
+    "fingerprint": "6b63e9844e0194d3",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-11-30T08:34:27.804Z",
-  "lastOkAt": "2026-11-30T08:34:27.804Z",
-  "lastChangedAt": null,
-  "changeCount": 0,
+  "lastCheckedAt": "2026-12-01T02:22:59.640Z",
+  "lastOkAt": "2026-12-01T02:22:59.640Z",
+  "lastChangedAt": "2026-12-01T02:22:59.640Z",
+  "changeCount": 1,
   "card": {
     "id": "merge-docs",
     "cardUrl": "https://docs.merge.dev/.well-known/mcp/server-card.json",
-    "at": "2026-11-30T08:34:27.804Z",
+    "at": "2026-12-01T02:22:59.640Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-11-30T08:34:27.804Z",
+      "at": "2026-12-01T02:22:59.640Z",
       "declaredUrl": "https://docs.merge.dev/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.merge.dev/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
