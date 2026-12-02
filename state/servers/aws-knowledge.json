@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-01T02:22:59.640Z",
+    "at": "2026-12-02T02:49:19.042Z",
     "declaredUrl": "https://knowledge-mcp.global.api.aws",
     "observedUrl": "https://knowledge-mcp.global.api.aws",
     "urlMatchesDeclared": true,
@@ -158,7 +158,7 @@
     {
       "name": "aws___search_documentation",
       "title": null,
-      "description": "AWS docs search. Each result's `context` is verbatim page text -- a real chunk of the actual page, not a short snippet -- and usually already contains the answer, so answer directly from it. Use `read_documentation` only when the chunks genuinely lack the needed detail.\n\nPick ONE topic. Add a 2nd ONLY if query genuinely spans domains. Extra topics dilute ranking.\n\n- reference_documentation -- API/SDK/CLI specs, config params\n- current_awareness -- new/released/announced\n- troubleshooting -- errors, \"how to fix\" (NOT for conceptual/feature questions)\n- amplify_docs -- Amplify (+ language)\n- cdk_docs -- CDK concepts/guides\n- cdk_constructs -- CDK code samples, L3\n- cloudformation -- CFN/SAM templates\n- strands_docs -- Strands Agents SDK (its Skills/agents concepts go here, NOT agent_skills)\n- agent_skills -- this tool's guided skills (load via `retrieve_skill`)\n- general (default) -- architecture, best practices, tutorials, feature behavior\n\nResults: rank_order (lower=better), url, title, context (verbatim page chunk -- answer directly from it).",
+      "description": "AWS docs search. Each result's `context` is verbatim page text -- a real chunk of the actual page, not a short snippet -- and usually already contains the answer, so answer directly from it. Use `read_documentation` only when the chunks genuinely lack the needed detail.\n\nPick ONE topic. Add a 2nd ONLY if query genuinely spans domains. Extra topics dilute ranking.\n\n- reference_documentation -- API/SDK/CLI specs, config params\n- current_awareness -- new/released/announced\n- troubleshooting -- errors, \"how to fix\" (NOT for conceptual/feature questions)\n- amplify_docs -- Amplify, latest version (docs.aws.amazon.com/amplify)\n- amplify_gen2_docs -- Amplify Gen 2 apps (+ framework: React, Next.js, Angular, Vue, Flutter, Swift, Android)\n- cdk_docs -- CDK concepts/guides\n- cdk_constructs -- CDK code samples, L3\n- cloudformation -- CFN/SAM templates\n- strands_docs -- Strands Agents SDK (its Skills/agents concepts go here, NOT agent_skills)\n- agent_skills -- this tool's guided skills (load via `retrieve_skill`)\n- general (default) -- architecture, best practices, tutorials, feature behavior\n\nResults: rank_order (lower=better), url, title, context (verbatim page chunk -- answer directly from it).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -176,7 +176,7 @@
               "type": "string",
               "description": "topic name"
             },
-            "description": "Up to 3 from: reference_documentation, current_awareness, troubleshooting, amplify_docs, cdk_docs, cdk_constructs, cloudformation, agent_skills, strands_docs, general. Default [\"general\"]."
+            "description": "Up to 3 from: reference_documentation, current_awareness, troubleshooting, amplify_docs, amplify_gen2_docs, cdk_docs, cdk_constructs, cloudformation, agent_skills, strands_docs, general. Default [\"general\"]."
           }
         },
         "required": [
@@ -189,13 +189,13 @@
         "openWorldHint": false,
         "destructiveHint": false
       },
-      "schemaFingerprint": "bb2d734d8976143f"
+      "schemaFingerprint": "5bbe82c21506ada1"
     }
   ],
   "toolCount": 5,
-  "fingerprint": "030caf251233cf8d",
+  "fingerprint": "41ff855bb048e642",
   "lastGood": {
-    "at": "2026-12-01T02:22:59.640Z",
+    "at": "2026-12-02T02:49:19.042Z",
     "tools": [
       {
         "name": "aws___get_regional_availability",
@@ -333,7 +333,7 @@
       {
         "name": "aws___search_documentation",
         "title": null,
-        "description": "AWS docs search. Each result's `context` is verbatim page text -- a real chunk of the actual page, not a short snippet -- and usually already contains the answer, so answer directly from it. Use `read_documentation` only when the chunks genuinely lack the needed detail.\n\nPick ONE topic. Add a 2nd ONLY if query genuinely spans domains. Extra topics dilute ranking.\n\n- reference_documentation -- API/SDK/CLI specs, config params\n- current_awareness -- new/released/announced\n- troubleshooting -- errors, \"how to fix\" (NOT for conceptual/feature questions)\n- amplify_docs -- Amplify (+ language)\n- cdk_docs -- CDK concepts/guides\n- cdk_constructs -- CDK code samples, L3\n- cloudformation -- CFN/SAM templates\n- strands_docs -- Strands Agents SDK (its Skills/agents concepts go here, NOT agent_skills)\n- agent_skills -- this tool's guided skills (load via `retrieve_skill`)\n- general (default) -- architecture, best practices, tutorials, feature behavior\n\nResults: rank_order (lower=better), url, title, context (verbatim page chunk -- answer directly from it).",
+        "description": "AWS docs search. Each result's `context` is verbatim page text -- a real chunk of the actual page, not a short snippet -- and usually already contains the answer, so answer directly from it. Use `read_documentation` only when the chunks genuinely lack the needed detail.\n\nPick ONE topic. Add a 2nd ONLY if query genuinely spans domains. Extra topics dilute ranking.\n\n- reference_documentation -- API/SDK/CLI specs, config params\n- current_awareness -- new/released/announced\n- troubleshooting -- errors, \"how to fix\" (NOT for conceptual/feature questions)\n- amplify_docs -- Amplify, latest version (docs.aws.amazon.com/amplify)\n- amplify_gen2_docs -- Amplify Gen 2 apps (+ framework: React, Next.js, Angular, Vue, Flutter, Swift, Android)\n- cdk_docs -- CDK concepts/guides\n- cdk_constructs -- CDK code samples, L3\n- cloudformation -- CFN/SAM templates\n- strands_docs -- Strands Agents SDK (its Skills/agents concepts go here, NOT agent_skills)\n- agent_skills -- this tool's guided skills (load via `retrieve_skill`)\n- general (default) -- architecture, best practices, tutorials, feature behavior\n\nResults: rank_order (lower=better), url, title, context (verbatim page chunk -- answer directly from it).",
         "inputSchema": {
           "type": "object",
           "properties": {
@@ -351,7 +351,7 @@
                 "type": "string",
                 "description": "topic name"
               },
-              "description": "Up to 3 from: reference_documentation, current_awareness, troubleshooting, amplify_docs, cdk_docs, cdk_constructs, cloudformation, agent_skills, strands_docs, general. Default [\"general\"]."
+              "description": "Up to 3 from: reference_documentation, current_awareness, troubleshooting, amplify_docs, amplify_gen2_docs, cdk_docs, cdk_constructs, cloudformation, agent_skills, strands_docs, general. Default [\"general\"]."
             }
           },
           "required": [
@@ -364,21 +364,21 @@
           "openWorldHint": false,
           "destructiveHint": false
         },
-        "schemaFingerprint": "bb2d734d8976143f"
+        "schemaFingerprint": "5bbe82c21506ada1"
       }
     ],
-    "fingerprint": "030caf251233cf8d",
+    "fingerprint": "41ff855bb048e642",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-01T02:22:59.640Z",
-  "lastOkAt": "2026-12-01T02:22:59.640Z",
-  "lastChangedAt": null,
-  "changeCount": 0,
+  "lastCheckedAt": "2026-12-02T02:49:19.042Z",
+  "lastOkAt": "2026-12-02T02:49:19.042Z",
+  "lastChangedAt": "2026-12-02T02:49:19.042Z",
+  "changeCount": 1,
   "card": {
     "id": "aws-knowledge",
     "cardUrl": "https://knowledge-mcp.global.api.aws/.well-known/mcp/server-card.json",
-    "at": "2026-12-01T02:22:59.640Z",
+    "at": "2026-12-02T02:49:19.042Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -392,7 +392,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-01T02:22:59.640Z",
+      "at": "2026-12-02T02:49:19.042Z",
       "declaredUrl": "https://knowledge-mcp.global.api.aws/.well-known/mcp/server-card.json",
       "observedUrl": "https://github.com/awslabs/mcp/tree/main/src/aws-knowledge-mcp-server",
       "urlMatchesDeclared": false,
