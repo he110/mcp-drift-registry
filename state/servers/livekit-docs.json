@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-02T02:49:19.042Z",
+    "at": "2026-12-03T07:37:19.428Z",
     "declaredUrl": "https://docs.livekit.io/mcp",
     "observedUrl": "https://docs.livekit.io/mcp/",
     "urlMatchesDeclared": false,
@@ -124,7 +124,9 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "a59f04442404f0fc"
     },
     {
@@ -182,7 +184,9 @@
         ]
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "63228ad6b694e1e0"
     },
     {
@@ -289,7 +293,9 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "f64fc9fa840efdeb"
     },
     {
@@ -329,7 +335,9 @@
         ]
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "65f0655b973b962a"
     },
     {
@@ -373,7 +381,9 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "a98631534a3f1a45"
     },
     {
@@ -409,7 +419,9 @@
         ]
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "3e968ac022f305a0"
     },
     {
@@ -449,7 +461,9 @@
         ]
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "1f6a3f8ba053178b"
     },
     {
@@ -485,7 +499,9 @@
         ]
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": true
+      },
       "schemaFingerprint": "3e968ac022f305a0"
     },
     {
@@ -539,14 +555,17 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      },
       "schemaFingerprint": "0b78f4cbe751bb63"
     }
   ],
   "toolCount": 9,
   "fingerprint": "bcbe7eee11963b5f",
   "lastGood": {
-    "at": "2026-12-02T02:49:19.042Z",
+    "at": "2026-12-03T07:37:19.428Z",
     "tools": [
       {
         "name": "code_search",
@@ -644,7 +663,9 @@
           "$schema": "http://json-schema.org/draft-07/schema#"
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "a59f04442404f0fc"
       },
       {
@@ -702,7 +723,9 @@
           ]
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "63228ad6b694e1e0"
       },
       {
@@ -809,7 +832,9 @@
           "$schema": "http://json-schema.org/draft-07/schema#"
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "f64fc9fa840efdeb"
       },
       {
@@ -849,7 +874,9 @@
           ]
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "65f0655b973b962a"
       },
       {
@@ -893,7 +920,9 @@
           "$schema": "http://json-schema.org/draft-07/schema#"
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "a98631534a3f1a45"
       },
       {
@@ -929,7 +958,9 @@
           ]
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "3e968ac022f305a0"
       },
       {
@@ -969,7 +1000,9 @@
           ]
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "1f6a3f8ba053178b"
       },
       {
@@ -1005,7 +1038,9 @@
           ]
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": true
+        },
         "schemaFingerprint": "3e968ac022f305a0"
       },
       {
@@ -1059,7 +1094,10 @@
           "$schema": "http://json-schema.org/draft-07/schema#"
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false
+        },
         "schemaFingerprint": "0b78f4cbe751bb63"
       }
     ],
@@ -1067,20 +1105,20 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-02T02:49:19.042Z",
-  "lastOkAt": "2026-12-02T02:49:19.042Z",
+  "lastCheckedAt": "2026-12-03T07:37:19.428Z",
+  "lastOkAt": "2026-12-03T07:37:19.428Z",
   "lastChangedAt": "2026-11-04T19:49:58.682Z",
   "changeCount": 2,
   "card": {
     "id": "livekit-docs",
     "cardUrl": "https://docs.livekit.io/.well-known/mcp/server-card.json",
-    "at": "2026-12-02T02:49:19.042Z",
+    "at": "2026-12-03T07:37:19.428Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-02T02:49:19.042Z",
+      "at": "2026-12-03T07:37:19.428Z",
       "declaredUrl": "https://docs.livekit.io/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.livekit.io/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

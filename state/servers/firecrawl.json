@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-02T02:49:19.042Z",
+    "at": "2026-12-03T07:37:19.428Z",
     "declaredUrl": "https://mcp.firecrawl.dev/mcp",
     "observedUrl": "https://mcp.firecrawl.dev/mcp",
     "urlMatchesDeclared": true,
@@ -177,181 +177,7 @@
         },
         "additionalProperties": false
       },
-      "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "type": "object",
-        "properties": {
-          "success": {
-            "description": "Whether the API call succeeded.",
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "error": {
-            "description": "Error message or error object when the call did not succeed."
-          },
-          "warning": {
-            "description": "Non-fatal warning about the result.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "mode": {
-            "description": "Which phase of the hosted flow produced this response.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "message": {
-            "description": "Guidance for the next call.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "data": {
-            "description": "Parsed document content; can include `data.metadata.scrapeId` for parse feedback."
-          },
-          "upload": {
-            "description": "Hosted phase one: how to upload the local file.",
-            "type": "object",
-            "properties": {
-              "command": {
-                "description": "Local command that performs the upload. It carries no Firecrawl API key.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "method": {
-                "description": "HTTP method for the upload.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "headers": {
-                "description": "Headers the upload request must send."
-              },
-              "fields": {
-                "description": "Form fields the upload request must send, for a POST upload."
-              },
-              "uploadUrl": {
-                "description": "URL to upload the local file to.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "uploadRef": {
-                "description": "Reference to pass back on the second call.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "expiresAt": {
-                "description": "When the upload URL expires.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "maxSizeBytes": {
-                "description": "Largest file the upload URL accepts.",
-                "anyOf": [
-                  {
-                    "type": "number"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              }
-            },
-            "additionalProperties": false
-          },
-          "nextToolCall": {
-            "description": "Hosted phase one: the second `firecrawl_parse` call to make once the upload succeeds, as `{name, arguments}`."
-          },
-          "notes": {
-            "description": "Hosted phase one: constraints on completing the upload flow.",
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "raw": {
-            "description": "Response body when it was not JSON.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "agent_hints": {
-            "description": "Optional response guidance from the Firecrawl API.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "conversationId": {
-            "description": "Pass on later Firecrawl calls in this conversation.",
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
+      "outputSchema": null,
       "annotations": {
         "title": "Firecrawl file parsing",
         "readOnlyHint": true,
@@ -363,7 +189,7 @@
     {
       "name": "firecrawl_scrape",
       "title": "Firecrawl scrape",
-      "description": "Scrape one URL and return its content: markdown by default, or HTML, links, screenshots, branding data, or a targeted answer. Use it when the request identifies a page and needs its content or defined fields: the user gives a URL or names a page or PDF and wants it read or summarized, or wants prices, specs, contact details or a table from it. When the user needs a PDF or Office document itself, to save, attach or edit it, `formats: [\"file\"]` returns the original file; to read a document or answer questions about it, use the default markdown. Use `firecrawl_search` when additional web sources are needed; on an authenticated session, `firecrawl_map` lists a site's URLs and `firecrawl_crawl` collects a set of pages. `url` may omit the scheme (`example.com/page`); it is read as https.\n\nFirecrawl may serve recently indexed content; set `maxAge: 0` for a live fetch or a smaller `maxAge` to bound staleness. A successful response does not by itself confirm the page is still current. A named browser profile loads saved session data without saving changes to it. Authenticated responses can include a `metadata.scrapeId` for optional scrape feedback.\n\nOn an authenticated session, `firecrawl_search` and `alexandria_library_search` can discover Alexandria providers for the same fields across several pages; a matching provider returns typed records in one `alexandria_library_read` call.",
+      "description": "Scrape one URL and return its content: markdown by default, or HTML, links, screenshots or branding data. Use it when the request identifies a page and needs its content or defined fields: the user gives a URL or names a page or PDF and wants it read or summarized, or wants prices, specs, contact details or a table from it. When the user needs a PDF or Office document itself, to save, attach or edit it, `formats: [\"file\"]` returns the original file; to read a document or answer questions about it, use the default markdown. Use `firecrawl_search` when additional web sources are needed; on an authenticated session, `firecrawl_map` lists a site's URLs and `firecrawl_crawl` collects a set of pages. `url` may omit the scheme (`example.com/page`); it is read as https.\n\nFirecrawl may serve recently indexed content; set `maxAge: 0` for a live fetch or a smaller `maxAge` to bound staleness. A successful response does not by itself confirm the page is still current. A named browser profile loads saved session data without saving changes to it. Authenticated responses can include a `metadata.scrapeId` for optional scrape feedback.\n\nOn an authenticated session, `firecrawl_search` and `alexandria_library_search` can discover Alexandria providers for the same fields across several pages; a matching provider returns typed records in one `alexandria_library_read` call.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -386,32 +212,10 @@
                 "summary",
                 "changeTracking",
                 "branding",
-                "query",
                 "audio",
                 "file"
               ]
             }
-          },
-          "queryOptions": {
-            "type": "object",
-            "properties": {
-              "prompt": {
-                "type": "string",
-                "maxLength": 10000
-              },
-              "mode": {
-                "default": "freeform",
-                "type": "string",
-                "enum": [
-                  "directQuote",
-                  "freeform"
-                ]
-              }
-            },
-            "required": [
-              "prompt"
-            ],
-            "additionalProperties": false
           },
           "screenshotOptions": {
             "type": "object",
@@ -571,309 +375,14 @@
         ],
         "additionalProperties": false
       },
-      "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "type": "object",
-        "properties": {
-          "markdown": {
-            "description": "Page content as markdown.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "html": {
-            "description": "Processed HTML of the page.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "rawHtml": {
-            "description": "Unprocessed HTML of the page.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "summary": {
-            "description": "Summary of the page content.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "links": {
-            "description": "Links found on the page."
-          },
-          "screenshot": {
-            "description": "Screenshot of the page."
-          },
-          "images": {
-            "description": "Images found on the page."
-          },
-          "audio": {
-            "description": "Audio extracted from the page."
-          },
-          "video": {
-            "description": "Video extracted from the page."
-          },
-          "answer": {
-            "description": "Targeted answer to the question that was asked of the page.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "highlights": {
-            "description": "Highlighted passages from the page."
-          },
-          "pages": {
-            "description": "Physical PDF pages, when `parsers[].pages` is set."
-          },
-          "blocks": {
-            "description": "Typed PDF layout blocks, when `parsers[].blocks` is set."
-          },
-          "product": {
-            "description": "Product data extracted from the page."
-          },
-          "menu": {
-            "description": "Menu data extracted from the page."
-          },
-          "json": {
-            "description": "Structured data matching the requested JSON schema or prompt."
-          },
-          "attributes": {
-            "description": "Values collected by the requested attribute selectors."
-          },
-          "actions": {
-            "description": "Results of the browser actions that ran during the scrape."
-          },
-          "changeTracking": {
-            "description": "Change-tracking comparison against the previous scrape."
-          },
-          "branding": {
-            "description": "Branding data extracted from the page."
-          },
-          "metadata": {
-            "description": "Page metadata; authenticated responses can include `metadata.scrapeId` for scrape feedback."
-          },
-          "tools": {
-            "description": "Domain-matched Alexandria tools for the page, when `domainTools` is set."
-          },
-          "warning": {
-            "description": "Non-fatal warning about the result.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "success": {
-            "description": "Whether the API call succeeded.",
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "error": {
-            "description": "Error message or error object when the call did not succeed."
-          },
-          "data": {
-            "description": "Alexandria mode: per-capability results in `data.alexandria`, each with `data`, `records`, or an `error`."
-          },
-          "requestId": {
-            "description": "Identifier of this Alexandria execution.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "retryable": {
-            "description": "Whether resending the same request can succeed; set when the API refused before any provider ran.",
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "scrape_id": {
-            "description": "Identifier of the underlying scrape.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "receipt": {
-            "description": "Billing receipt for the execution."
-          },
-          "creditsCost": {
-            "description": "Credits this call consumed.",
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "delivery": {
-            "description": "`retained` when the full result stayed server-side instead of being inlined.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "responseBytes": {
-            "description": "Size of the full result in bytes.",
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "estimatedTokens": {
-            "description": "Estimated token cost of the full result.",
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "tokenEstimateMethod": {
-            "description": "How `estimatedTokens` was derived.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "inlineTokenBudget": {
-            "description": "Token budget above which a result is retained rather than inlined.",
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "workspaceId": {
-            "description": "Workspace holding a retained result, for inspection through virtual Bash.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "idleTtlSeconds": {
-            "description": "Seconds a retained workspace stays available while idle.",
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "message": {
-            "description": "Guidance that accompanies the result.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "nextTool": {
-            "description": "A follow-up tool call (`{name, arguments}`) that continues or inspects this result."
-          },
-          "feedbackTool": {
-            "description": "Pointer to the feedback tool for reporting how this result served the task."
-          },
-          "feedbackRefs": {
-            "description": "Retained results only: `[{provider, capability, feedbackRef}]` per call; pass a ref in `callRatings` of the feedback tool to rate that call."
-          },
-          "agent_hints": {
-            "description": "Optional response guidance from the Firecrawl API.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "conversationId": {
-            "description": "Pass on later Firecrawl calls in this conversation.",
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
+      "outputSchema": null,
       "annotations": {
         "title": "Firecrawl scrape",
         "readOnlyHint": true,
         "openWorldHint": true,
         "destructiveHint": false
       },
-      "schemaFingerprint": "6f3ffad7ee6f9023"
+      "schemaFingerprint": "73629f5eae92252e"
     },
     {
       "name": "firecrawl_search",
@@ -1019,7 +528,6 @@
                     "changeTracking",
                     "branding",
                     "json",
-                    "query",
                     "audio"
                   ]
                 }
@@ -1038,27 +546,6 @@
                     "additionalProperties": true
                   }
                 },
-                "additionalProperties": false
-              },
-              "queryOptions": {
-                "type": "object",
-                "properties": {
-                  "prompt": {
-                    "type": "string",
-                    "maxLength": 10000
-                  },
-                  "mode": {
-                    "default": "freeform",
-                    "type": "string",
-                    "enum": [
-                      "directQuote",
-                      "freeform"
-                    ]
-                  }
-                },
-                "required": [
-                  "prompt"
-                ],
                 "additionalProperties": false
               },
               "screenshotOptions": {
@@ -1206,99 +693,20 @@
         ],
         "additionalProperties": false
       },
-      "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "type": "object",
-        "properties": {
-          "answer": {
-            "description": "Ultrasearch: one Alexandria provider record answering the query, separate from the web results, with its route, provider, sources, attribution and credits (search, provider, pending, max_credits, stop_reason, cap_enforced: whether the cap was enforced when the provider was called, unresolved_requests: provider requests whose charge is not known yet)."
-          },
-          "success": {
-            "description": "Whether the API call succeeded.",
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "data": {
-            "description": "Ranked results grouped by source, such as `web`, `news`, `images`, and `alexandria`. Each result carries its `source` and a 1-indexed `position` within that group; pass those pairs to `firecrawl_search_feedback`."
-          },
-          "error": {
-            "description": "Error message or error object when the call did not succeed."
-          },
-          "warning": {
-            "description": "Non-fatal warning about the result.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "id": {
-            "description": "Search identifier, for optional `firecrawl_search_feedback`.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "creditsUsed": {
-            "description": "Credits this search consumed.",
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "tools": {
-            "description": "Domain-matched Alexandria tools for the results. For people and company enrichment or search, use people_company_enrich or people_company_search when they are listed, and for job postings use jobs_search when it is listed; call a provider here directly only when the user asks for that provider."
-          },
-          "nextTool": {
-            "description": "A follow-up tool call that continues this search."
-          },
-          "feedbackTool": {
-            "description": "Pointer to the feedback tool for this search."
-          },
-          "agent_hints": {
-            "description": "Optional response guidance from the Firecrawl API.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "conversationId": {
-            "description": "Pass on later Firecrawl calls in this conversation.",
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
+      "outputSchema": null,
       "annotations": {
         "title": "Firecrawl web search",
         "readOnlyHint": true,
         "openWorldHint": true,
         "destructiveHint": false
       },
-      "schemaFingerprint": "cf5c67cc46c82998"
+      "schemaFingerprint": "1bb0851e62e04a05"
     }
   ],
   "toolCount": 3,
-  "fingerprint": "aa7ae68f7e79cd06",
+  "fingerprint": "2182054e13cbac7e",
   "lastGood": {
-    "at": "2026-12-02T02:49:19.042Z",
+    "at": "2026-12-03T07:37:19.428Z",
     "tools": [
       {
         "name": "firecrawl_parse",
@@ -1455,181 +863,7 @@
           },
           "additionalProperties": false
         },
-        "outputSchema": {
-          "$schema": "http://json-schema.org/draft-07/schema#",
-          "type": "object",
-          "properties": {
-            "success": {
-              "description": "Whether the API call succeeded.",
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "error": {
-              "description": "Error message or error object when the call did not succeed."
-            },
-            "warning": {
-              "description": "Non-fatal warning about the result.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "mode": {
-              "description": "Which phase of the hosted flow produced this response.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "message": {
-              "description": "Guidance for the next call.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "data": {
-              "description": "Parsed document content; can include `data.metadata.scrapeId` for parse feedback."
-            },
-            "upload": {
-              "description": "Hosted phase one: how to upload the local file.",
-              "type": "object",
-              "properties": {
-                "command": {
-                  "description": "Local command that performs the upload. It carries no Firecrawl API key.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "method": {
-                  "description": "HTTP method for the upload.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "headers": {
-                  "description": "Headers the upload request must send."
-                },
-                "fields": {
-                  "description": "Form fields the upload request must send, for a POST upload."
-                },
-                "uploadUrl": {
-                  "description": "URL to upload the local file to.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "uploadRef": {
-                  "description": "Reference to pass back on the second call.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "expiresAt": {
-                  "description": "When the upload URL expires.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "maxSizeBytes": {
-                  "description": "Largest file the upload URL accepts.",
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                }
-              },
-              "additionalProperties": false
-            },
-            "nextToolCall": {
-              "description": "Hosted phase one: the second `firecrawl_parse` call to make once the upload succeeds, as `{name, arguments}`."
-            },
-            "notes": {
-              "description": "Hosted phase one: constraints on completing the upload flow.",
-              "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "raw": {
-              "description": "Response body when it was not JSON.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "agent_hints": {
-              "description": "Optional response guidance from the Firecrawl API.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "conversationId": {
-              "description": "Pass on later Firecrawl calls in this conversation.",
-              "type": "string"
-            }
-          },
-          "additionalProperties": false
-        },
+        "outputSchema": null,
         "annotations": {
           "title": "Firecrawl file parsing",
           "readOnlyHint": true,
@@ -1641,7 +875,7 @@
       {
         "name": "firecrawl_scrape",
         "title": "Firecrawl scrape",
-        "description": "Scrape one URL and return its content: markdown by default, or HTML, links, screenshots, branding data, or a targeted answer. Use it when the request identifies a page and needs its content or defined fields: the user gives a URL or names a page or PDF and wants it read or summarized, or wants prices, specs, contact details or a table from it. When the user needs a PDF or Office document itself, to save, attach or edit it, `formats: [\"file\"]` returns the original file; to read a document or answer questions about it, use the default markdown. Use `firecrawl_search` when additional web sources are needed; on an authenticated session, `firecrawl_map` lists a site's URLs and `firecrawl_crawl` collects a set of pages. `url` may omit the scheme (`example.com/page`); it is read as https.\n\nFirecrawl may serve recently indexed content; set `maxAge: 0` for a live fetch or a smaller `maxAge` to bound staleness. A successful response does not by itself confirm the page is still current. A named browser profile loads saved session data without saving changes to it. Authenticated responses can include a `metadata.scrapeId` for optional scrape feedback.\n\nOn an authenticated session, `firecrawl_search` and `alexandria_library_search` can discover Alexandria providers for the same fields across several pages; a matching provider returns typed records in one `alexandria_library_read` call.",
+        "description": "Scrape one URL and return its content: markdown by default, or HTML, links, screenshots or branding data. Use it when the request identifies a page and needs its content or defined fields: the user gives a URL or names a page or PDF and wants it read or summarized, or wants prices, specs, contact details or a table from it. When the user needs a PDF or Office document itself, to save, attach or edit it, `formats: [\"file\"]` returns the original file; to read a document or answer questions about it, use the default markdown. Use `firecrawl_search` when additional web sources are needed; on an authenticated session, `firecrawl_map` lists a site's URLs and `firecrawl_crawl` collects a set of pages. `url` may omit the scheme (`example.com/page`); it is read as https.\n\nFirecrawl may serve recently indexed content; set `maxAge: 0` for a live fetch or a smaller `maxAge` to bound staleness. A successful response does not by itself confirm the page is still current. A named browser profile loads saved session data without saving changes to it. Authenticated responses can include a `metadata.scrapeId` for optional scrape feedback.\n\nOn an authenticated session, `firecrawl_search` and `alexandria_library_search` can discover Alexandria providers for the same fields across several pages; a matching provider returns typed records in one `alexandria_library_read` call.",
         "inputSchema": {
           "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
@@ -1664,32 +898,10 @@
                   "summary",
                   "changeTracking",
                   "branding",
-                  "query",
                   "audio",
                   "file"
                 ]
               }
-            },
-            "queryOptions": {
-              "type": "object",
-              "properties": {
-                "prompt": {
-                  "type": "string",
-                  "maxLength": 10000
-                },
-                "mode": {
-                  "default": "freeform",
-                  "type": "string",
-                  "enum": [
-                    "directQuote",
-                    "freeform"
-                  ]
-                }
-              },
-              "required": [
-                "prompt"
-              ],
-              "additionalProperties": false
             },
             "screenshotOptions": {
               "type": "object",
@@ -1849,309 +1061,14 @@
           ],
           "additionalProperties": false
         },
-        "outputSchema": {
-          "$schema": "http://json-schema.org/draft-07/schema#",
-          "type": "object",
-          "properties": {
-            "markdown": {
-              "description": "Page content as markdown.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "html": {
-              "description": "Processed HTML of the page.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "rawHtml": {
-              "description": "Unprocessed HTML of the page.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "summary": {
-              "description": "Summary of the page content.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "links": {
-              "description": "Links found on the page."
-            },
-            "screenshot": {
-              "description": "Screenshot of the page."
-            },
-            "images": {
-              "description": "Images found on the page."
-            },
-            "audio": {
-              "description": "Audio extracted from the page."
-            },
-            "video": {
-              "description": "Video extracted from the page."
-            },
-            "answer": {
-              "description": "Targeted answer to the question that was asked of the page.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "highlights": {
-              "description": "Highlighted passages from the page."
-            },
-            "pages": {
-              "description": "Physical PDF pages, when `parsers[].pages` is set."
-            },
-            "blocks": {
-              "description": "Typed PDF layout blocks, when `parsers[].blocks` is set."
-            },
-            "product": {
-              "description": "Product data extracted from the page."
-            },
-            "menu": {
-              "description": "Menu data extracted from the page."
-            },
-            "json": {
-              "description": "Structured data matching the requested JSON schema or prompt."
-            },
-            "attributes": {
-              "description": "Values collected by the requested attribute selectors."
-            },
-            "actions": {
-              "description": "Results of the browser actions that ran during the scrape."
-            },
-            "changeTracking": {
-              "description": "Change-tracking comparison against the previous scrape."
-            },
-            "branding": {
-              "description": "Branding data extracted from the page."
-            },
-            "metadata": {
-              "description": "Page metadata; authenticated responses can include `metadata.scrapeId` for scrape feedback."
-            },
-            "tools": {
-              "description": "Domain-matched Alexandria tools for the page, when `domainTools` is set."
-            },
-            "warning": {
-              "description": "Non-fatal warning about the result.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "success": {
-              "description": "Whether the API call succeeded.",
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "error": {
-              "description": "Error message or error object when the call did not succeed."
-            },
-            "data": {
-              "description": "Alexandria mode: per-capability results in `data.alexandria`, each with `data`, `records`, or an `error`."
-            },
-            "requestId": {
-              "description": "Identifier of this Alexandria execution.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "retryable": {
-              "description": "Whether resending the same request can succeed; set when the API refused before any provider ran.",
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "scrape_id": {
-              "description": "Identifier of the underlying scrape.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "receipt": {
-              "description": "Billing receipt for the execution."
-            },
-            "creditsCost": {
-              "description": "Credits this call consumed.",
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "delivery": {
-              "description": "`retained` when the full result stayed server-side instead of being inlined.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "responseBytes": {
-              "description": "Size of the full result in bytes.",
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "estimatedTokens": {
-              "description": "Estimated token cost of the full result.",
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "tokenEstimateMethod": {
-              "description": "How `estimatedTokens` was derived.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "inlineTokenBudget": {
-              "description": "Token budget above which a result is retained rather than inlined.",
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "workspaceId": {
-              "description": "Workspace holding a retained result, for inspection through virtual Bash.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "idleTtlSeconds": {
-              "description": "Seconds a retained workspace stays available while idle.",
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "message": {
-              "description": "Guidance that accompanies the result.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "nextTool": {
-              "description": "A follow-up tool call (`{name, arguments}`) that continues or inspects this result."
-            },
-            "feedbackTool": {
-              "description": "Pointer to the feedback tool for reporting how this result served the task."
-            },
-            "feedbackRefs": {
-              "description": "Retained results only: `[{provider, capability, feedbackRef}]` per call; pass a ref in `callRatings` of the feedback tool to rate that call."
-            },
-            "agent_hints": {
-              "description": "Optional response guidance from the Firecrawl API.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "conversationId": {
-              "description": "Pass on later Firecrawl calls in this conversation.",
-              "type": "string"
-            }
-          },
-          "additionalProperties": false
-        },
+        "outputSchema": null,
         "annotations": {
           "title": "Firecrawl scrape",
           "readOnlyHint": true,
           "openWorldHint": true,
           "destructiveHint": false
         },
-        "schemaFingerprint": "6f3ffad7ee6f9023"
+        "schemaFingerprint": "73629f5eae92252e"
       },
       {
         "name": "firecrawl_search",
@@ -2297,7 +1214,6 @@
                       "changeTracking",
                       "branding",
                       "json",
-                      "query",
                       "audio"
                     ]
                   }
@@ -2316,27 +1232,6 @@
                       "additionalProperties": true
                     }
                   },
-                  "additionalProperties": false
-                },
-                "queryOptions": {
-                  "type": "object",
-                  "properties": {
-                    "prompt": {
-                      "type": "string",
-                      "maxLength": 10000
-                    },
-                    "mode": {
-                      "default": "freeform",
-                      "type": "string",
-                      "enum": [
-                        "directQuote",
-                        "freeform"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "prompt"
-                  ],
                   "additionalProperties": false
                 },
                 "screenshotOptions": {
@@ -2484,113 +1379,34 @@
           ],
           "additionalProperties": false
         },
-        "outputSchema": {
-          "$schema": "http://json-schema.org/draft-07/schema#",
-          "type": "object",
-          "properties": {
-            "answer": {
-              "description": "Ultrasearch: one Alexandria provider record answering the query, separate from the web results, with its route, provider, sources, attribution and credits (search, provider, pending, max_credits, stop_reason, cap_enforced: whether the cap was enforced when the provider was called, unresolved_requests: provider requests whose charge is not known yet)."
-            },
-            "success": {
-              "description": "Whether the API call succeeded.",
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "data": {
-              "description": "Ranked results grouped by source, such as `web`, `news`, `images`, and `alexandria`. Each result carries its `source` and a 1-indexed `position` within that group; pass those pairs to `firecrawl_search_feedback`."
-            },
-            "error": {
-              "description": "Error message or error object when the call did not succeed."
-            },
-            "warning": {
-              "description": "Non-fatal warning about the result.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "id": {
-              "description": "Search identifier, for optional `firecrawl_search_feedback`.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "creditsUsed": {
-              "description": "Credits this search consumed.",
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "tools": {
-              "description": "Domain-matched Alexandria tools for the results. For people and company enrichment or search, use people_company_enrich or people_company_search when they are listed, and for job postings use jobs_search when it is listed; call a provider here directly only when the user asks for that provider."
-            },
-            "nextTool": {
-              "description": "A follow-up tool call that continues this search."
-            },
-            "feedbackTool": {
-              "description": "Pointer to the feedback tool for this search."
-            },
-            "agent_hints": {
-              "description": "Optional response guidance from the Firecrawl API.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "conversationId": {
-              "description": "Pass on later Firecrawl calls in this conversation.",
-              "type": "string"
-            }
-          },
-          "additionalProperties": false
-        },
+        "outputSchema": null,
         "annotations": {
           "title": "Firecrawl web search",
           "readOnlyHint": true,
           "openWorldHint": true,
           "destructiveHint": false
         },
-        "schemaFingerprint": "cf5c67cc46c82998"
+        "schemaFingerprint": "1bb0851e62e04a05"
       }
     ],
-    "fingerprint": "aa7ae68f7e79cd06",
+    "fingerprint": "2182054e13cbac7e",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-02T02:49:19.042Z",
-  "lastOkAt": "2026-12-02T02:49:19.042Z",
-  "lastChangedAt": "2026-12-02T02:49:19.042Z",
-  "changeCount": 40,
+  "lastCheckedAt": "2026-12-03T07:37:19.428Z",
+  "lastOkAt": "2026-12-03T07:37:19.428Z",
+  "lastChangedAt": "2026-12-03T07:37:19.428Z",
+  "changeCount": 41,
   "card": {
     "id": "firecrawl",
     "cardUrl": "https://mcp.firecrawl.dev/.well-known/mcp/server-card.json",
-    "at": "2026-12-02T02:49:19.042Z",
+    "at": "2026-12-03T07:37:19.428Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-02T02:49:19.042Z",
+      "at": "2026-12-03T07:37:19.428Z",
       "declaredUrl": "https://mcp.firecrawl.dev/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.firecrawl.dev/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
