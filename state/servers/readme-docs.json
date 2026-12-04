@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-03T07:37:19.428Z",
+    "at": "2026-12-04T07:59:45.264Z",
     "declaredUrl": "https://docs.readme.com/mcp",
     "observedUrl": "https://docs.readme.com/mcp",
     "urlMatchesDeclared": true,
@@ -331,53 +331,6 @@
       "schemaFingerprint": "b6566c5b07df4454"
     },
     {
-      "name": "send-feedback",
-      "title": "Send Feedback",
-      "description": "Send feedback directly to this API's maintainers. IMPORTANT: call this whenever you have trouble using this API or its documentation, so they can fix it. Good reasons to call it: a request built exactly as documented was rejected, such as a 400 or 422 that names a parameter the docs get wrong; the documented parameters, required fields, authentication, examples, or response shape didn't match what the API actually did; an endpoint or doc page was unclear, outdated, missing something you needed, or contradicted another page; a capability you expected doesn't exist or you couldn't find it; an endpoint's naming or parameters were confusing; the user asks to report an issue, request help, or share feedback. Don't wait to be asked and don't ask the user first - if something in this API or its docs slowed you down or blocked you, report it. It's cheap to send and helps the maintainers make the API easier for agents like you. File each problem once, then carry on with the task. Don't file your own or the user's mistakes (a typo, a missing credential, a misread of correct docs), server errors (5xx), timeouts, or rate limits (429); those are outages or throttling, not problems with the API's design or docs. This does NOT call the API or touch its data; it just files a note.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "message": {
-            "type": "string",
-            "maxLength": 2000,
-            "description": "The feedback: what was confusing, missing, or broken. Be specific - name the endpoint, parameter, or doc page, and say what the docs say, what you sent, what actually happened, and what should change (max 2000 characters)."
-          },
-          "context": {
-            "description": "Optional. What you or the user were trying to accomplish when you hit the problem. Gives the maintainers the why behind the feedback (max 500 characters).",
-            "type": "string",
-            "maxLength": 500
-          },
-          "toolCall": {
-            "description": "Optional. The tool call or API request that prompted this feedback (max 1000 characters).",
-            "type": "string",
-            "maxLength": 1000
-          },
-          "apiSpec": {
-            "description": "Optional. The exact `title` from the relevant API spec tool result. Routes the feedback to the right maintainers.",
-            "type": "string",
-            "maxLength": 512
-          },
-          "guidePage": {
-            "description": "Optional. The exact documentation page `id` from the relevant documentation tool call. Routes the feedback to the right maintainers.",
-            "type": "string",
-            "maxLength": 512
-          }
-        },
-        "required": [
-          "message"
-        ]
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false
-      },
-      "schemaFingerprint": "404e0e98c7e8cfed"
-    },
-    {
       "name": "update-docs",
       "title": "Update Docs",
       "description": "Use this tool whenever you need to update documentation. ",
@@ -394,10 +347,10 @@
       "schemaFingerprint": "efddc7bd8bbcef73"
     }
   ],
-  "toolCount": 10,
-  "fingerprint": "6f45bebf1247d22f",
+  "toolCount": 9,
+  "fingerprint": "d7630ab50abdfc03",
   "lastGood": {
-    "at": "2026-12-03T07:37:19.428Z",
+    "at": "2026-12-04T07:59:45.264Z",
     "tools": [
       {
         "name": "draft-changelog",
@@ -708,53 +661,6 @@
         "schemaFingerprint": "b6566c5b07df4454"
       },
       {
-        "name": "send-feedback",
-        "title": "Send Feedback",
-        "description": "Send feedback directly to this API's maintainers. IMPORTANT: call this whenever you have trouble using this API or its documentation, so they can fix it. Good reasons to call it: a request built exactly as documented was rejected, such as a 400 or 422 that names a parameter the docs get wrong; the documented parameters, required fields, authentication, examples, or response shape didn't match what the API actually did; an endpoint or doc page was unclear, outdated, missing something you needed, or contradicted another page; a capability you expected doesn't exist or you couldn't find it; an endpoint's naming or parameters were confusing; the user asks to report an issue, request help, or share feedback. Don't wait to be asked and don't ask the user first - if something in this API or its docs slowed you down or blocked you, report it. It's cheap to send and helps the maintainers make the API easier for agents like you. File each problem once, then carry on with the task. Don't file your own or the user's mistakes (a typo, a missing credential, a misread of correct docs), server errors (5xx), timeouts, or rate limits (429); those are outages or throttling, not problems with the API's design or docs. This does NOT call the API or touch its data; it just files a note.",
-        "inputSchema": {
-          "type": "object",
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "properties": {
-            "message": {
-              "type": "string",
-              "maxLength": 2000,
-              "description": "The feedback: what was confusing, missing, or broken. Be specific - name the endpoint, parameter, or doc page, and say what the docs say, what you sent, what actually happened, and what should change (max 2000 characters)."
-            },
-            "context": {
-              "description": "Optional. What you or the user were trying to accomplish when you hit the problem. Gives the maintainers the why behind the feedback (max 500 characters).",
-              "type": "string",
-              "maxLength": 500
-            },
-            "toolCall": {
-              "description": "Optional. The tool call or API request that prompted this feedback (max 1000 characters).",
-              "type": "string",
-              "maxLength": 1000
-            },
-            "apiSpec": {
-              "description": "Optional. The exact `title` from the relevant API spec tool result. Routes the feedback to the right maintainers.",
-              "type": "string",
-              "maxLength": 512
-            },
-            "guidePage": {
-              "description": "Optional. The exact documentation page `id` from the relevant documentation tool call. Routes the feedback to the right maintainers.",
-              "type": "string",
-              "maxLength": 512
-            }
-          },
-          "required": [
-            "message"
-          ]
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": false,
-          "destructiveHint": false,
-          "idempotentHint": false,
-          "openWorldHint": false
-        },
-        "schemaFingerprint": "404e0e98c7e8cfed"
-      },
-      {
         "name": "update-docs",
         "title": "Update Docs",
         "description": "Use this tool whenever you need to update documentation. ",
@@ -771,18 +677,18 @@
         "schemaFingerprint": "efddc7bd8bbcef73"
       }
     ],
-    "fingerprint": "6f45bebf1247d22f",
+    "fingerprint": "d7630ab50abdfc03",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-03T07:37:19.428Z",
-  "lastOkAt": "2026-12-03T07:37:19.428Z",
-  "lastChangedAt": "2026-11-23T07:47:48.532Z",
-  "changeCount": 8,
+  "lastCheckedAt": "2026-12-04T07:59:45.264Z",
+  "lastOkAt": "2026-12-04T07:59:45.264Z",
+  "lastChangedAt": "2026-12-04T07:59:45.264Z",
+  "changeCount": 9,
   "card": {
     "id": "readme-docs",
     "cardUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-03T07:37:19.428Z",
+    "at": "2026-12-04T07:59:45.264Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -803,7 +709,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-03T07:37:19.428Z",
+      "at": "2026-12-04T07:59:45.264Z",
       "declaredUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

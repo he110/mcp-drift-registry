@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-03T07:37:19.428Z",
+    "at": "2026-12-04T07:59:45.264Z",
     "declaredUrl": "https://trigger.dev/docs/mcp",
     "observedUrl": "https://trigger.dev/docs/mcp",
     "urlMatchesDeclared": true,
@@ -76,7 +76,7 @@
   "toolCount": 2,
   "fingerprint": "7fa68e05dc42e466",
   "lastGood": {
-    "at": "2026-12-03T07:37:19.428Z",
+    "at": "2026-12-04T07:59:45.264Z",
     "tools": [
       {
         "name": "get_page_trigger_dev",
@@ -133,20 +133,20 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T11:54:07.335Z",
-  "lastCheckedAt": "2026-12-03T07:37:19.428Z",
-  "lastOkAt": "2026-12-03T07:37:19.428Z",
+  "lastCheckedAt": "2026-12-04T07:59:45.264Z",
+  "lastOkAt": "2026-12-04T07:59:45.264Z",
   "lastChangedAt": "2026-12-01T02:22:59.640Z",
   "changeCount": 4,
   "card": {
     "id": "trigger-docs",
     "cardUrl": "https://trigger.dev/.well-known/mcp/server-card.json",
-    "at": "2026-12-03T07:37:19.428Z",
+    "at": "2026-12-04T07:59:45.264Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-03T07:37:19.428Z",
+      "at": "2026-12-04T07:59:45.264Z",
       "declaredUrl": "https://trigger.dev/.well-known/mcp/server-card.json",
       "observedUrl": "https://trigger.dev/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
