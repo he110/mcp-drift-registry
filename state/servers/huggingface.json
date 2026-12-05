@@ -20,7 +20,7 @@
     ]
   },
   "provenance": {
-    "at": "2026-12-04T20:55:57.016Z",
+    "at": "2026-12-05T07:56:32.628Z",
     "declaredUrl": "https://huggingface.co/mcp",
     "observedUrl": "https://huggingface.co/mcp",
     "urlMatchesDeclared": true,
@@ -1152,7 +1152,7 @@
   "toolCount": 3,
   "fingerprint": "35b31199b1a35e98",
   "lastGood": {
-    "at": "2026-12-04T20:55:57.016Z",
+    "at": "2026-12-05T07:56:32.628Z",
     "tools": [
       {
         "name": "hf_fs",
@@ -2275,20 +2275,20 @@
     "protocolVersion": "2025-06-18"
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-04T20:55:57.016Z",
-  "lastOkAt": "2026-12-04T20:55:57.016Z",
+  "lastCheckedAt": "2026-12-05T07:56:32.628Z",
+  "lastOkAt": "2026-12-05T07:56:32.628Z",
   "lastChangedAt": "2026-12-03T07:37:19.428Z",
   "changeCount": 7,
   "card": {
     "id": "huggingface",
     "cardUrl": "https://huggingface.co/.well-known/mcp/server-card.json",
-    "at": "2026-12-04T20:55:57.016Z",
+    "at": "2026-12-05T07:56:32.628Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-04T20:55:57.016Z",
+      "at": "2026-12-05T07:56:32.628Z",
       "declaredUrl": "https://huggingface.co/.well-known/mcp/server-card.json",
       "observedUrl": "https://huggingface.co/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
