@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "declaredUrl": "https://docs.alpaca.markets/mcp",
     "observedUrl": "https://docs.alpaca.markets/mcp",
     "urlMatchesDeclared": true,
@@ -118,7 +118,7 @@
     {
       "name": "search",
       "title": "Search Documentation",
-      "description": "Searches through documentation with the given search query, returning a list of results with ID, title, and URL.",
+      "description": "Searches through documentation, including changelog entries, with the given search query, returning a list of results with ID, title, and URL.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -167,9 +167,9 @@
     }
   ],
   "toolCount": 5,
-  "fingerprint": "e4afe11c4d59962d",
+  "fingerprint": "2c6911a99cc975f6",
   "lastGood": {
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "tools": [
       {
         "name": "fetch",
@@ -267,7 +267,7 @@
       {
         "name": "search",
         "title": "Search Documentation",
-        "description": "Searches through documentation with the given search query, returning a list of results with ID, title, and URL.",
+        "description": "Searches through documentation, including changelog entries, with the given search query, returning a list of results with ID, title, and URL.",
         "inputSchema": {
           "type": "object",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -315,18 +315,18 @@
         "schemaFingerprint": "b6566c5b07df4454"
       }
     ],
-    "fingerprint": "e4afe11c4d59962d",
+    "fingerprint": "2c6911a99cc975f6",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-06T20:38:04.396Z",
-  "lastOkAt": "2026-12-06T20:38:04.396Z",
-  "lastChangedAt": "2026-11-23T07:47:48.532Z",
-  "changeCount": 4,
+  "lastCheckedAt": "2026-12-07T08:25:06.126Z",
+  "lastOkAt": "2026-12-07T08:25:06.126Z",
+  "lastChangedAt": "2026-12-07T08:25:06.126Z",
+  "changeCount": 5,
   "card": {
     "id": "alpaca-docs",
     "cardUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -347,7 +347,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-06T20:38:04.396Z",
+      "at": "2026-12-07T08:25:06.126Z",
       "declaredUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

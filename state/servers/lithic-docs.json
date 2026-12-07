@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "declaredUrl": "https://docs.lithic.com/mcp",
     "observedUrl": "https://docs.lithic.com/mcp",
     "urlMatchesDeclared": true,
@@ -297,7 +297,7 @@
     {
       "name": "search",
       "title": "Search Documentation",
-      "description": "Searches through documentation with the given search query, returning a list of results with ID, title, and URL.",
+      "description": "Searches through documentation, including changelog entries, with the given search query, returning a list of results with ID, title, and URL.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -346,9 +346,9 @@
     }
   ],
   "toolCount": 10,
-  "fingerprint": "de031522b005ff4e",
+  "fingerprint": "46cfe2f5136a251b",
   "lastGood": {
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "tools": [
       {
         "name": "execute-request",
@@ -625,7 +625,7 @@
       {
         "name": "search",
         "title": "Search Documentation",
-        "description": "Searches through documentation with the given search query, returning a list of results with ID, title, and URL.",
+        "description": "Searches through documentation, including changelog entries, with the given search query, returning a list of results with ID, title, and URL.",
         "inputSchema": {
           "type": "object",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -673,18 +673,18 @@
         "schemaFingerprint": "b6566c5b07df4454"
       }
     ],
-    "fingerprint": "de031522b005ff4e",
+    "fingerprint": "46cfe2f5136a251b",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-06T20:38:04.396Z",
-  "lastOkAt": "2026-12-06T20:38:04.396Z",
-  "lastChangedAt": "2026-11-23T07:47:48.532Z",
-  "changeCount": 4,
+  "lastCheckedAt": "2026-12-07T08:25:06.126Z",
+  "lastOkAt": "2026-12-07T08:25:06.126Z",
+  "lastChangedAt": "2026-12-07T08:25:06.126Z",
+  "changeCount": 5,
   "card": {
     "id": "lithic-docs",
     "cardUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -705,7 +705,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-06T20:38:04.396Z",
+      "at": "2026-12-07T08:25:06.126Z",
       "declaredUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

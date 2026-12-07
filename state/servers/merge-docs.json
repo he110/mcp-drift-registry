@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "declaredUrl": "https://docs.merge.dev/mcp",
     "observedUrl": "https://docs.merge.dev/mcp",
     "urlMatchesDeclared": true,
@@ -151,7 +151,7 @@
   "toolCount": 4,
   "fingerprint": "6b63e9844e0194d3",
   "lastGood": {
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "tools": [
       {
         "name": "askDocs",
@@ -283,20 +283,20 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-06T20:38:04.396Z",
-  "lastOkAt": "2026-12-06T20:38:04.396Z",
+  "lastCheckedAt": "2026-12-07T08:25:06.126Z",
+  "lastOkAt": "2026-12-07T08:25:06.126Z",
   "lastChangedAt": "2026-12-01T02:22:59.640Z",
   "changeCount": 1,
   "card": {
     "id": "merge-docs",
     "cardUrl": "https://docs.merge.dev/.well-known/mcp/server-card.json",
-    "at": "2026-12-06T20:38:04.396Z",
+    "at": "2026-12-07T08:25:06.126Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-06T20:38:04.396Z",
+      "at": "2026-12-07T08:25:06.126Z",
       "declaredUrl": "https://docs.merge.dev/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.merge.dev/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
