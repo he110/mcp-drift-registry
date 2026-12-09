@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "declaredUrl": "https://docs.moderntreasury.com/mcp",
     "observedUrl": "https://docs.moderntreasury.com/mcp",
     "urlMatchesDeclared": true,
@@ -151,6 +151,7 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "schemaFingerprint": "7c6cb47bd1059e60"
@@ -260,7 +261,7 @@
   "toolCount": 5,
   "fingerprint": "78bcd13a1199d7d5",
   "lastGood": {
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "tools": [
       {
         "name": "execute-request",
@@ -391,6 +392,7 @@
         "annotations": {
           "readOnlyHint": false,
           "destructiveHint": true,
+          "idempotentHint": false,
           "openWorldHint": true
         },
         "schemaFingerprint": "7c6cb47bd1059e60"
@@ -501,14 +503,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-08T18:39:52.610Z",
-  "lastOkAt": "2026-12-08T18:39:52.610Z",
+  "lastCheckedAt": "2026-12-09T11:35:01.349Z",
+  "lastOkAt": "2026-12-09T11:35:01.349Z",
   "lastChangedAt": null,
   "changeCount": 0,
   "card": {
     "id": "modern-treasury-docs",
     "cardUrl": "https://docs.moderntreasury.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -529,7 +531,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-08T18:39:52.610Z",
+      "at": "2026-12-09T11:35:01.349Z",
       "declaredUrl": "https://docs.moderntreasury.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.moderntreasury.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

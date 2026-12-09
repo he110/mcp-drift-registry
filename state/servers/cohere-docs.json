@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "declaredUrl": "https://docs.cohere.com/mcp",
     "observedUrl": "https://docs.cohere.com/mcp",
     "urlMatchesDeclared": true,
@@ -151,7 +151,7 @@
   "toolCount": 4,
   "fingerprint": "3b879811fd5e024b",
   "lastGood": {
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "tools": [
       {
         "name": "askDocs",
@@ -283,20 +283,20 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-08T18:39:52.610Z",
-  "lastOkAt": "2026-12-08T18:39:52.610Z",
+  "lastCheckedAt": "2026-12-09T11:35:01.349Z",
+  "lastOkAt": "2026-12-09T11:35:01.349Z",
   "lastChangedAt": "2026-12-01T02:22:59.640Z",
   "changeCount": 1,
   "card": {
     "id": "cohere-docs",
     "cardUrl": "https://docs.cohere.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-08T18:39:52.610Z",
+      "at": "2026-12-09T11:35:01.349Z",
       "declaredUrl": "https://docs.cohere.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.cohere.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

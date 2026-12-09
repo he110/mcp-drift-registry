@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "declaredUrl": "https://docs.mercury.com/mcp",
     "observedUrl": "https://docs.mercury.com/mcp",
     "urlMatchesDeclared": true,
@@ -151,6 +151,7 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       },
       "schemaFingerprint": "7c6cb47bd1059e60"
@@ -318,7 +319,7 @@
   "toolCount": 7,
   "fingerprint": "60c4158e24cd73ca",
   "lastGood": {
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "tools": [
       {
         "name": "execute-request",
@@ -449,6 +450,7 @@
         "annotations": {
           "readOnlyHint": false,
           "destructiveHint": true,
+          "idempotentHint": false,
           "openWorldHint": true
         },
         "schemaFingerprint": "7c6cb47bd1059e60"
@@ -617,14 +619,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-08T18:39:52.610Z",
-  "lastOkAt": "2026-12-08T18:39:52.610Z",
+  "lastCheckedAt": "2026-12-09T11:35:01.349Z",
+  "lastOkAt": "2026-12-09T11:35:01.349Z",
   "lastChangedAt": "2026-12-07T08:25:06.126Z",
   "changeCount": 2,
   "card": {
     "id": "mercury-docs",
     "cardUrl": "https://docs.mercury.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-08T18:39:52.610Z",
+    "at": "2026-12-09T11:35:01.349Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -645,7 +647,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-08T18:39:52.610Z",
+      "at": "2026-12-09T11:35:01.349Z",
       "declaredUrl": "https://docs.mercury.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.mercury.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
