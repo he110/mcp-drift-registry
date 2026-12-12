@@ -18,7 +18,7 @@
     }
   },
   "provenance": {
-    "at": "2026-12-11T15:16:17.678Z",
+    "at": "2026-12-12T09:41:52.144Z",
     "declaredUrl": "https://mcp.chakra-ui.com/mcp",
     "observedUrl": "https://mcp.chakra-ui.com/mcp",
     "urlMatchesDeclared": true,
@@ -472,7 +472,7 @@
   "toolCount": 6,
   "fingerprint": "3eae8264f914a8ff",
   "lastGood": {
-    "at": "2026-12-11T15:16:17.678Z",
+    "at": "2026-12-12T09:41:52.144Z",
     "tools": [
       {
         "name": "customize_theme",
@@ -917,20 +917,20 @@
     "protocolVersion": "2025-06-18"
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-11T15:16:17.678Z",
-  "lastOkAt": "2026-12-11T15:16:17.678Z",
+  "lastCheckedAt": "2026-12-12T09:41:52.144Z",
+  "lastOkAt": "2026-12-12T09:41:52.144Z",
   "lastChangedAt": "2026-12-11T15:16:17.678Z",
   "changeCount": 6,
   "card": {
     "id": "chakra-ui",
     "cardUrl": "https://mcp.chakra-ui.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-11T15:16:17.678Z",
+    "at": "2026-12-12T09:41:52.144Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-11T15:16:17.678Z",
+      "at": "2026-12-12T09:41:52.144Z",
       "declaredUrl": "https://mcp.chakra-ui.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.chakra-ui.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

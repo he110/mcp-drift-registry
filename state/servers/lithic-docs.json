@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-11T15:16:17.678Z",
+    "at": "2026-12-12T09:41:52.144Z",
     "declaredUrl": "https://docs.lithic.com/mcp",
     "observedUrl": "https://docs.lithic.com/mcp",
     "urlMatchesDeclared": true,
@@ -349,7 +349,7 @@
   "toolCount": 10,
   "fingerprint": "46cfe2f5136a251b",
   "lastGood": {
-    "at": "2026-12-11T15:16:17.678Z",
+    "at": "2026-12-12T09:41:52.144Z",
     "tools": [
       {
         "name": "execute-request",
@@ -679,14 +679,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-11T15:16:17.678Z",
-  "lastOkAt": "2026-12-11T15:16:17.678Z",
+  "lastCheckedAt": "2026-12-12T09:41:52.144Z",
+  "lastOkAt": "2026-12-12T09:41:52.144Z",
   "lastChangedAt": "2026-12-07T08:25:06.126Z",
   "changeCount": 5,
   "card": {
     "id": "lithic-docs",
     "cardUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-11T15:16:17.678Z",
+    "at": "2026-12-12T09:41:52.144Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -707,7 +707,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-11T15:16:17.678Z",
+      "at": "2026-12-12T09:41:52.144Z",
       "declaredUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
