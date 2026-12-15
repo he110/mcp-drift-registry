@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "declaredUrl": "https://docs.lithic.com/mcp",
     "observedUrl": "https://docs.lithic.com/mcp",
     "urlMatchesDeclared": true,
@@ -187,7 +187,7 @@
     {
       "name": "get-endpoint",
       "title": "Get Endpoint Details",
-      "description": "Gets detailed information about a specific API endpoint, including security schemes and servers",
+      "description": "Gets detailed information about a specific API endpoint, including security schemes and servers. For a large endpoint, ask for only the request body or some responses.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -199,6 +199,18 @@
           "method": {
             "type": "string",
             "description": "The HTTP method (e.g. GET, POST, PUT, DELETE)."
+          },
+          "requestBody": {
+            "description": "Return only the request body. Pair it with `responses` to get both.",
+            "type": "boolean"
+          },
+          "responses": {
+            "description": "Return only these responses, by their status key in the spec (e.g. [\"200\", \"4XX\", \"default\"]).",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -212,7 +224,7 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "schemaFingerprint": "2ecc324a18ba3ee8"
+      "schemaFingerprint": "267c46b52deb631d"
     },
     {
       "name": "list-endpoints",
@@ -323,7 +335,7 @@
     {
       "name": "search-endpoints",
       "title": "Search API Endpoints",
-      "description": "Performs a deep search through paths, operations, and parameters to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, or data models based on search keywords. Results can be passed directly into 'get-endpoint'.",
+      "description": "Performs a deep search through paths, operations, parameters, and response descriptions and examples to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, data models, or the endpoint that returns a given error message, based on search keywords. Results can be passed directly into 'get-endpoint'.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -344,12 +356,59 @@
         "openWorldHint": false
       },
       "schemaFingerprint": "b6566c5b07df4454"
+    },
+    {
+      "name": "send-feedback",
+      "title": "Send Feedback",
+      "description": "Send feedback directly to this API's maintainers. IMPORTANT: call this whenever you have trouble using this API or its documentation, so they can fix it. Good reasons to call it: a request built exactly as documented was rejected, such as a 400 or 422 that names a parameter the docs get wrong; the documented parameters, required fields, authentication, examples, or response shape didn't match what the API actually did; an endpoint or doc page was unclear, outdated, missing something you needed, or contradicted another page; a capability you expected doesn't exist or you couldn't find it; an endpoint's naming or parameters were confusing; the user asks to report an issue, request help, or share feedback. Don't wait to be asked and don't ask the user first - if something in this API or its docs slowed you down or blocked you, report it. It's cheap to send and helps the maintainers make the API easier for agents like you. File each problem once, then carry on with the task. Don't file your own or the user's mistakes (a typo, a missing credential, a misread of correct docs), server errors (5xx), timeouts, or rate limits (429); those are outages or throttling, not problems with the API's design or docs. This does NOT call the API or touch its data; it just files a note.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The feedback: what was confusing, missing, or broken. Be specific - name the endpoint, parameter, or doc page, and say what the docs say, what you sent, what actually happened, and what should change (max 2000 characters)."
+          },
+          "context": {
+            "description": "Optional. What you or the user were trying to accomplish when you hit the problem. Gives the maintainers the why behind the feedback (max 500 characters).",
+            "type": "string",
+            "maxLength": 500
+          },
+          "toolCall": {
+            "description": "Optional. The tool call or API request that prompted this feedback (max 1000 characters).",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "apiSpec": {
+            "description": "Optional. The exact `title` from the relevant API spec tool result. Routes the feedback to the right maintainers.",
+            "type": "string",
+            "maxLength": 512
+          },
+          "guidePage": {
+            "description": "Optional. The exact documentation page `id` from the relevant documentation tool call. Routes the feedback to the right maintainers.",
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "schemaFingerprint": "404e0e98c7e8cfed"
     }
   ],
-  "toolCount": 10,
-  "fingerprint": "46cfe2f5136a251b",
+  "toolCount": 11,
+  "fingerprint": "bbb0ccc3a4ce3252",
   "lastGood": {
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "tools": [
       {
         "name": "execute-request",
@@ -516,7 +575,7 @@
       {
         "name": "get-endpoint",
         "title": "Get Endpoint Details",
-        "description": "Gets detailed information about a specific API endpoint, including security schemes and servers",
+        "description": "Gets detailed information about a specific API endpoint, including security schemes and servers. For a large endpoint, ask for only the request body or some responses.",
         "inputSchema": {
           "type": "object",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -528,6 +587,18 @@
             "method": {
               "type": "string",
               "description": "The HTTP method (e.g. GET, POST, PUT, DELETE)."
+            },
+            "requestBody": {
+              "description": "Return only the request body. Pair it with `responses` to get both.",
+              "type": "boolean"
+            },
+            "responses": {
+              "description": "Return only these responses, by their status key in the spec (e.g. [\"200\", \"4XX\", \"default\"]).",
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           "required": [
@@ -541,7 +612,7 @@
           "destructiveHint": false,
           "openWorldHint": false
         },
-        "schemaFingerprint": "2ecc324a18ba3ee8"
+        "schemaFingerprint": "267c46b52deb631d"
       },
       {
         "name": "list-endpoints",
@@ -652,7 +723,7 @@
       {
         "name": "search-endpoints",
         "title": "Search API Endpoints",
-        "description": "Performs a deep search through paths, operations, and parameters to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, or data models based on search keywords. Results can be passed directly into 'get-endpoint'.",
+        "description": "Performs a deep search through paths, operations, parameters, and response descriptions and examples to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, data models, or the endpoint that returns a given error message, based on search keywords. Results can be passed directly into 'get-endpoint'.",
         "inputSchema": {
           "type": "object",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -673,20 +744,67 @@
           "openWorldHint": false
         },
         "schemaFingerprint": "b6566c5b07df4454"
+      },
+      {
+        "name": "send-feedback",
+        "title": "Send Feedback",
+        "description": "Send feedback directly to this API's maintainers. IMPORTANT: call this whenever you have trouble using this API or its documentation, so they can fix it. Good reasons to call it: a request built exactly as documented was rejected, such as a 400 or 422 that names a parameter the docs get wrong; the documented parameters, required fields, authentication, examples, or response shape didn't match what the API actually did; an endpoint or doc page was unclear, outdated, missing something you needed, or contradicted another page; a capability you expected doesn't exist or you couldn't find it; an endpoint's naming or parameters were confusing; the user asks to report an issue, request help, or share feedback. Don't wait to be asked and don't ask the user first - if something in this API or its docs slowed you down or blocked you, report it. It's cheap to send and helps the maintainers make the API easier for agents like you. File each problem once, then carry on with the task. Don't file your own or the user's mistakes (a typo, a missing credential, a misread of correct docs), server errors (5xx), timeouts, or rate limits (429); those are outages or throttling, not problems with the API's design or docs. This does NOT call the API or touch its data; it just files a note.",
+        "inputSchema": {
+          "type": "object",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "message": {
+              "type": "string",
+              "maxLength": 2000,
+              "description": "The feedback: what was confusing, missing, or broken. Be specific - name the endpoint, parameter, or doc page, and say what the docs say, what you sent, what actually happened, and what should change (max 2000 characters)."
+            },
+            "context": {
+              "description": "Optional. What you or the user were trying to accomplish when you hit the problem. Gives the maintainers the why behind the feedback (max 500 characters).",
+              "type": "string",
+              "maxLength": 500
+            },
+            "toolCall": {
+              "description": "Optional. The tool call or API request that prompted this feedback (max 1000 characters).",
+              "type": "string",
+              "maxLength": 1000
+            },
+            "apiSpec": {
+              "description": "Optional. The exact `title` from the relevant API spec tool result. Routes the feedback to the right maintainers.",
+              "type": "string",
+              "maxLength": 512
+            },
+            "guidePage": {
+              "description": "Optional. The exact documentation page `id` from the relevant documentation tool call. Routes the feedback to the right maintainers.",
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "message"
+          ]
+        },
+        "outputSchema": null,
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "schemaFingerprint": "404e0e98c7e8cfed"
       }
     ],
-    "fingerprint": "46cfe2f5136a251b",
+    "fingerprint": "bbb0ccc3a4ce3252",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-14T14:20:46.839Z",
-  "lastOkAt": "2026-12-14T14:20:46.839Z",
-  "lastChangedAt": "2026-12-07T08:25:06.126Z",
-  "changeCount": 5,
+  "lastCheckedAt": "2026-12-15T14:01:39.702Z",
+  "lastOkAt": "2026-12-15T14:01:39.702Z",
+  "lastChangedAt": "2026-12-15T14:01:39.702Z",
+  "changeCount": 6,
   "card": {
     "id": "lithic-docs",
     "cardUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -707,7 +825,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-14T14:20:46.839Z",
+      "at": "2026-12-15T14:01:39.702Z",
       "declaredUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.lithic.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

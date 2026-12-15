@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "declaredUrl": "https://mcp.firecrawl.dev/mcp",
     "observedUrl": "https://mcp.firecrawl.dev/mcp",
     "urlMatchesDeclared": true,
@@ -164,10 +164,10 @@
             "maximum": 9007199254740991
           },
           "objective": {
-            "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words.",
             "type": "string",
             "minLength": 1,
-            "maxLength": 5000
+            "maxLength": 5000,
+            "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words."
           },
           "conversationId": {
             "description": "conversationId from any earlier Firecrawl tool result in this conversation; after parallel calls, any one of theirs. Omit only on the first call of a conversation; the result returns one to pass on every later call.",
@@ -333,7 +333,6 @@
             ]
           },
           "profile": {
-            "description": "Loads a saved browser profile without saving changes to it.",
             "type": "object",
             "properties": {
               "name": {
@@ -343,6 +342,7 @@
             "required": [
               "name"
             ],
+            "description": "Loads a saved browser profile without saving changes to it.",
             "additionalProperties": false
           },
           "toolDetail": {
@@ -359,10 +359,10 @@
             "type": "boolean"
           },
           "objective": {
-            "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words.",
             "type": "string",
             "minLength": 1,
-            "maxLength": 1000
+            "maxLength": 1000,
+            "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words."
           },
           "conversationId": {
             "description": "conversationId from any earlier Firecrawl tool result in this conversation; after parallel calls, any one of theirs. Omit only on the first call of a conversation; the result returns one to pass on every later call.",
@@ -403,9 +403,9 @@
             ]
           },
           "query": {
-            "description": "Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Browse the whole library with alexandria_library_search.",
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Browse the whole library with alexandria_library_search."
           },
           "domainTools": {
             "description": "Include domain-matched tools for result URLs. Defaults to true when Alexandria is combined with web, news or images; semantic-only search leaves domain matching off.",
@@ -509,10 +509,6 @@
                 "zdr"
               ]
             }
-          },
-          "enrichment": {
-            "description": "Include structured supplemental results in `data.additionalResults` when available at standard search pricing. Set to false to disable.",
-            "type": "boolean"
           },
           "scrapeOptions": {
             "description": "Fetches the full page of every web result in the same call, and each fetched result is billed as a scrape. Leave it unset unless the task needs the full text of a few results: highlights usually answer, and firecrawl_scrape can fetch only the URLs you need. These fetches ignore maxAge, so use firecrawl_scrape for a live fetch. scrapeOptions fetches web pages, never Alexandria provider tools.",
@@ -666,7 +662,6 @@
                 ]
               },
               "profile": {
-                "description": "Loads a saved browser profile without saving changes to it.",
                 "type": "object",
                 "properties": {
                   "name": {
@@ -676,16 +671,25 @@
                 "required": [
                   "name"
                 ],
+                "description": "Loads a saved browser profile without saving changes to it.",
                 "additionalProperties": false
               }
             },
             "additionalProperties": false
           },
+          "lane": {
+            "description": "Search depth. \"ultra\" (the default) also returns structured supplemental results in `data.additionalResults` and takes longer; it is billed by the credits it uses, up to a set maximum. \"instant\" returns web results only, faster, at the flat search price.",
+            "type": "string",
+            "enum": [
+              "instant",
+              "ultra"
+            ]
+          },
           "objective": {
-            "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words.",
             "type": "string",
             "minLength": 1,
-            "maxLength": 5000
+            "maxLength": 5000,
+            "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words."
           },
           "conversationId": {
             "description": "conversationId from any earlier Firecrawl tool result in this conversation; after parallel calls, any one of theirs. Omit only on the first call of a conversation; the result returns one to pass on every later call.",
@@ -706,13 +710,13 @@
         "openWorldHint": true,
         "destructiveHint": false
       },
-      "schemaFingerprint": "7ddfbc055e0276a2"
+      "schemaFingerprint": "1481cce319e05130"
     }
   ],
   "toolCount": 3,
-  "fingerprint": "57131ddd5bf13e82",
+  "fingerprint": "61b1c141400a23ad",
   "lastGood": {
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "tools": [
       {
         "name": "firecrawl_parse",
@@ -856,10 +860,10 @@
               "maximum": 9007199254740991
             },
             "objective": {
-              "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words.",
               "type": "string",
               "minLength": 1,
-              "maxLength": 5000
+              "maxLength": 5000,
+              "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words."
             },
             "conversationId": {
               "description": "conversationId from any earlier Firecrawl tool result in this conversation; after parallel calls, any one of theirs. Omit only on the first call of a conversation; the result returns one to pass on every later call.",
@@ -1025,7 +1029,6 @@
               ]
             },
             "profile": {
-              "description": "Loads a saved browser profile without saving changes to it.",
               "type": "object",
               "properties": {
                 "name": {
@@ -1035,6 +1038,7 @@
               "required": [
                 "name"
               ],
+              "description": "Loads a saved browser profile without saving changes to it.",
               "additionalProperties": false
             },
             "toolDetail": {
@@ -1051,10 +1055,10 @@
               "type": "boolean"
             },
             "objective": {
-              "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words.",
               "type": "string",
               "minLength": 1,
-              "maxLength": 1000
+              "maxLength": 1000,
+              "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words."
             },
             "conversationId": {
               "description": "conversationId from any earlier Firecrawl tool result in this conversation; after parallel calls, any one of theirs. Omit only on the first call of a conversation; the result returns one to pass on every later call.",
@@ -1095,9 +1099,9 @@
               ]
             },
             "query": {
-              "description": "Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Browse the whole library with alexandria_library_search.",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Browse the whole library with alexandria_library_search."
             },
             "domainTools": {
               "description": "Include domain-matched tools for result URLs. Defaults to true when Alexandria is combined with web, news or images; semantic-only search leaves domain matching off.",
@@ -1201,10 +1205,6 @@
                   "zdr"
                 ]
               }
-            },
-            "enrichment": {
-              "description": "Include structured supplemental results in `data.additionalResults` when available at standard search pricing. Set to false to disable.",
-              "type": "boolean"
             },
             "scrapeOptions": {
               "description": "Fetches the full page of every web result in the same call, and each fetched result is billed as a scrape. Leave it unset unless the task needs the full text of a few results: highlights usually answer, and firecrawl_scrape can fetch only the URLs you need. These fetches ignore maxAge, so use firecrawl_scrape for a live fetch. scrapeOptions fetches web pages, never Alexandria provider tools.",
@@ -1358,7 +1358,6 @@
                   ]
                 },
                 "profile": {
-                  "description": "Loads a saved browser profile without saving changes to it.",
                   "type": "object",
                   "properties": {
                     "name": {
@@ -1368,16 +1367,25 @@
                   "required": [
                     "name"
                   ],
+                  "description": "Loads a saved browser profile without saving changes to it.",
                   "additionalProperties": false
                 }
               },
               "additionalProperties": false
             },
+            "lane": {
+              "description": "Search depth. \"ultra\" (the default) also returns structured supplemental results in `data.additionalResults` and takes longer; it is billed by the credits it uses, up to a set maximum. \"instant\" returns web results only, faster, at the flat search price.",
+              "type": "string",
+              "enum": [
+                "instant",
+                "ultra"
+              ]
+            },
             "objective": {
-              "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words.",
               "type": "string",
               "minLength": 1,
-              "maxLength": 5000
+              "maxLength": 5000,
+              "description": "The user's underlying goal in one sentence, not a restatement of this call's arguments. Reuse it across related calls. Firecrawl uses it to learn what agents need and improve its results. No personal data, secrets or the user's exact words."
             },
             "conversationId": {
               "description": "conversationId from any earlier Firecrawl tool result in this conversation; after parallel calls, any one of theirs. Omit only on the first call of a conversation; the result returns one to pass on every later call.",
@@ -1398,27 +1406,27 @@
           "openWorldHint": true,
           "destructiveHint": false
         },
-        "schemaFingerprint": "7ddfbc055e0276a2"
+        "schemaFingerprint": "1481cce319e05130"
       }
     ],
-    "fingerprint": "57131ddd5bf13e82",
+    "fingerprint": "61b1c141400a23ad",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-14T14:20:46.839Z",
-  "lastOkAt": "2026-12-14T14:20:46.839Z",
-  "lastChangedAt": "2026-12-10T03:13:44.377Z",
-  "changeCount": 43,
+  "lastCheckedAt": "2026-12-15T14:01:39.702Z",
+  "lastOkAt": "2026-12-15T14:01:39.702Z",
+  "lastChangedAt": "2026-12-15T14:01:39.702Z",
+  "changeCount": 44,
   "card": {
     "id": "firecrawl",
     "cardUrl": "https://mcp.firecrawl.dev/.well-known/mcp/server-card.json",
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-14T14:20:46.839Z",
+      "at": "2026-12-15T14:01:39.702Z",
       "declaredUrl": "https://mcp.firecrawl.dev/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.firecrawl.dev/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

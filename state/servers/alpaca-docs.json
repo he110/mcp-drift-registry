@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "declaredUrl": "https://docs.alpaca.markets/mcp",
     "observedUrl": "https://docs.alpaca.markets/mcp",
     "urlMatchesDeclared": true,
@@ -58,7 +58,7 @@
     {
       "name": "get-endpoint",
       "title": "Get Endpoint Details",
-      "description": "Gets detailed information about a specific API endpoint, including security schemes and servers",
+      "description": "Gets detailed information about a specific API endpoint, including security schemes and servers. For a large endpoint, ask for only the request body or some responses.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -70,6 +70,18 @@
           "method": {
             "type": "string",
             "description": "The HTTP method (e.g. GET, POST, PUT, DELETE)."
+          },
+          "requestBody": {
+            "description": "Return only the request body. Pair it with `responses` to get both.",
+            "type": "boolean"
+          },
+          "responses": {
+            "description": "Return only these responses, by their status key in the spec (e.g. [\"200\", \"4XX\", \"default\"]).",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "title": {
             "type": "string",
@@ -88,7 +100,7 @@
         "destructiveHint": false,
         "openWorldHint": false
       },
-      "schemaFingerprint": "b3ea3276a3eaf46c"
+      "schemaFingerprint": "bba3bd1ddb7107ca"
     },
     {
       "name": "list-endpoints",
@@ -143,7 +155,7 @@
     {
       "name": "search-endpoints",
       "title": "Search API Endpoints",
-      "description": "Performs a deep search through paths, operations, and parameters to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, or data models based on search keywords. Results can be passed directly into 'get-endpoint'.",
+      "description": "Performs a deep search through paths, operations, parameters, and response descriptions and examples to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, data models, or the endpoint that returns a given error message, based on search keywords. Results can be passed directly into 'get-endpoint'.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -167,9 +179,9 @@
     }
   ],
   "toolCount": 5,
-  "fingerprint": "2c6911a99cc975f6",
+  "fingerprint": "b920b498f0502759",
   "lastGood": {
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "tools": [
       {
         "name": "fetch",
@@ -207,7 +219,7 @@
       {
         "name": "get-endpoint",
         "title": "Get Endpoint Details",
-        "description": "Gets detailed information about a specific API endpoint, including security schemes and servers",
+        "description": "Gets detailed information about a specific API endpoint, including security schemes and servers. For a large endpoint, ask for only the request body or some responses.",
         "inputSchema": {
           "type": "object",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -219,6 +231,18 @@
             "method": {
               "type": "string",
               "description": "The HTTP method (e.g. GET, POST, PUT, DELETE)."
+            },
+            "requestBody": {
+              "description": "Return only the request body. Pair it with `responses` to get both.",
+              "type": "boolean"
+            },
+            "responses": {
+              "description": "Return only these responses, by their status key in the spec (e.g. [\"200\", \"4XX\", \"default\"]).",
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             },
             "title": {
               "type": "string",
@@ -237,7 +261,7 @@
           "destructiveHint": false,
           "openWorldHint": false
         },
-        "schemaFingerprint": "b3ea3276a3eaf46c"
+        "schemaFingerprint": "bba3bd1ddb7107ca"
       },
       {
         "name": "list-endpoints",
@@ -292,7 +316,7 @@
       {
         "name": "search-endpoints",
         "title": "Search API Endpoints",
-        "description": "Performs a deep search through paths, operations, and parameters to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, or data models based on search keywords. Results can be passed directly into 'get-endpoint'.",
+        "description": "Performs a deep search through paths, operations, parameters, and response descriptions and examples to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, data models, or the endpoint that returns a given error message, based on search keywords. Results can be passed directly into 'get-endpoint'.",
         "inputSchema": {
           "type": "object",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -315,18 +339,18 @@
         "schemaFingerprint": "b6566c5b07df4454"
       }
     ],
-    "fingerprint": "2c6911a99cc975f6",
+    "fingerprint": "b920b498f0502759",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-14T14:20:46.839Z",
-  "lastOkAt": "2026-12-14T14:20:46.839Z",
-  "lastChangedAt": "2026-12-07T08:25:06.126Z",
-  "changeCount": 5,
+  "lastCheckedAt": "2026-12-15T14:01:39.702Z",
+  "lastOkAt": "2026-12-15T14:01:39.702Z",
+  "lastChangedAt": "2026-12-15T14:01:39.702Z",
+  "changeCount": 6,
   "card": {
     "id": "alpaca-docs",
     "cardUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
-    "at": "2026-12-14T14:20:46.839Z",
+    "at": "2026-12-15T14:01:39.702Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -347,7 +371,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-14T14:20:46.839Z",
+      "at": "2026-12-15T14:01:39.702Z",
       "declaredUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
