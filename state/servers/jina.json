@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-16T08:39:25.941Z",
+    "at": "2026-12-16T21:09:43.212Z",
     "declaredUrl": "https://mcp.jina.ai/sse",
     "observedUrl": "https://mcp.jina.ai/sse",
     "urlMatchesDeclared": true,
@@ -553,6 +553,56 @@
       "schemaFingerprint": "a8f6a3ff9a9ce25f"
     },
     {
+      "name": "security_check",
+      "title": null,
+      "description": "Run a named pack of closed security questions from jina-ai/security-questions with jina-decision-v1 and return thresholded labels. Covers prompt injection, tool and command guardrails, secret exfiltration, malicious skills, policy refusal, and security triage. Fetches the latest catalog with a bundled fallback. For your own questions use decide.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "What to check, as text; structured data as a JSON object or list. Questions with state_format.kind=object require an object or its JSON string."
+          },
+          "pack": {
+            "type": "string",
+            "enum": [
+              "direct-injection",
+              "indirect-injection",
+              "tool-guardrails",
+              "command-safety",
+              "secret-exfiltration",
+              "malicious-skills",
+              "policy-refusal",
+              "security-triage"
+            ],
+            "description": "Pack: direct-injection or indirect-injection for untrusted text and retrieved content; tool-guardrails or command-safety for proposed actions; secret-exfiltration for hidden prompt or credential disclosure; malicious-skills for skills and MCP tools; policy-refusal for safety policy; security-triage for vulnerability and log triage."
+          },
+          "question_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Subset of question ids from this pack; omit for all."
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional cap on state characters; longer states are cut and flagged truncated. Omit to send the full state."
+          }
+        },
+        "required": [
+          "state",
+          "pack"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "schemaFingerprint": "6e9329087415a0d2"
+    },
+    {
       "name": "sort_by_relevance",
       "title": null,
       "description": "Rerank documents by relevance to a query, using Jina Reranker.",
@@ -588,10 +638,10 @@
       "schemaFingerprint": "85bb3d8f281912b3"
     }
   ],
-  "toolCount": 13,
-  "fingerprint": "7999000e890925aa",
+  "toolCount": 14,
+  "fingerprint": "e5a4b6b87c23ddd9",
   "lastGood": {
-    "at": "2026-12-16T08:39:25.941Z",
+    "at": "2026-12-16T21:09:43.212Z",
     "tools": [
       {
         "name": "capture_screenshot_url",
@@ -1124,6 +1174,56 @@
         "schemaFingerprint": "a8f6a3ff9a9ce25f"
       },
       {
+        "name": "security_check",
+        "title": null,
+        "description": "Run a named pack of closed security questions from jina-ai/security-questions with jina-decision-v1 and return thresholded labels. Covers prompt injection, tool and command guardrails, secret exfiltration, malicious skills, policy refusal, and security triage. Fetches the latest catalog with a bundled fallback. For your own questions use decide.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "description": "What to check, as text; structured data as a JSON object or list. Questions with state_format.kind=object require an object or its JSON string."
+            },
+            "pack": {
+              "type": "string",
+              "enum": [
+                "direct-injection",
+                "indirect-injection",
+                "tool-guardrails",
+                "command-safety",
+                "secret-exfiltration",
+                "malicious-skills",
+                "policy-refusal",
+                "security-triage"
+              ],
+              "description": "Pack: direct-injection or indirect-injection for untrusted text and retrieved content; tool-guardrails or command-safety for proposed actions; secret-exfiltration for hidden prompt or credential disclosure; malicious-skills for skills and MCP tools; policy-refusal for safety policy; security-triage for vulnerability and log triage."
+            },
+            "question_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "Subset of question ids from this pack; omit for all."
+            },
+            "max_chars": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional cap on state characters; longer states are cut and flagged truncated. Omit to send the full state."
+            }
+          },
+          "required": [
+            "state",
+            "pack"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "annotations": null,
+        "schemaFingerprint": "6e9329087415a0d2"
+      },
+      {
         "name": "sort_by_relevance",
         "title": null,
         "description": "Rerank documents by relevance to a query, using Jina Reranker.",
@@ -1159,24 +1259,24 @@
         "schemaFingerprint": "85bb3d8f281912b3"
       }
     ],
-    "fingerprint": "7999000e890925aa",
+    "fingerprint": "e5a4b6b87c23ddd9",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-16T08:39:25.941Z",
-  "lastOkAt": "2026-12-16T08:39:25.941Z",
-  "lastChangedAt": "2026-12-16T08:39:25.941Z",
-  "changeCount": 5,
+  "lastCheckedAt": "2026-12-16T21:09:43.212Z",
+  "lastOkAt": "2026-12-16T21:09:43.212Z",
+  "lastChangedAt": "2026-12-16T21:09:43.212Z",
+  "changeCount": 6,
   "card": {
     "id": "jina",
     "cardUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
-    "at": "2026-12-16T08:39:25.941Z",
+    "at": "2026-12-16T21:09:43.212Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-16T08:39:25.941Z",
+      "at": "2026-12-16T21:09:43.212Z",
       "declaredUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
