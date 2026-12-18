@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-17T22:10:49.101Z",
+    "at": "2026-12-18T05:30:53.235Z",
     "declaredUrl": "https://docs.mercury.com/mcp",
     "observedUrl": "https://docs.mercury.com/mcp",
     "urlMatchesDeclared": true,
@@ -22,140 +22,6 @@
     "refused": null
   },
   "tools": [
-    {
-      "name": "execute-request",
-      "title": "Execute API Request",
-      "description": "Executes an API request with a given HAR request object.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "harRequest": {
-            "type": "object",
-            "properties": {
-              "method": {
-                "type": "string",
-                "description": "options, get, head, patch, post, put, delete"
-              },
-              "url": {
-                "type": "string",
-                "format": "uri",
-                "description": "full url to call"
-              },
-              "headers": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "name": {
-                      "type": "string"
-                    },
-                    "value": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "name",
-                    "value"
-                  ]
-                }
-              },
-              "postData": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "mimeType": {
-                        "type": "string",
-                        "description": "e.g. application/json, text/plain"
-                      },
-                      "text": {
-                        "type": "string",
-                        "description": "Raw request body as a string"
-                      }
-                    },
-                    "required": [
-                      "mimeType",
-                      "text"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "mimeType": {
-                        "type": "string",
-                        "description": "e.g. multipart/form-data, application/x-www-form-urlencoded. Use multipart/form-data for form submissions."
-                      },
-                      "params": {
-                        "type": "array",
-                        "items": {
-                          "type": "object",
-                          "properties": {
-                            "name": {
-                              "type": "string"
-                            },
-                            "value": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "name"
-                          ]
-                        },
-                        "description": "Form parameters. Use this instead of text for multipart/form-data and url-encoded requests."
-                      }
-                    },
-                    "required": [
-                      "mimeType",
-                      "params"
-                    ]
-                  }
-                ]
-              },
-              "queryString": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "name": {
-                      "type": "string"
-                    },
-                    "value": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "name",
-                    "value"
-                  ]
-                }
-              }
-            },
-            "required": [
-              "method",
-              "url"
-            ],
-            "description": "HAR request object"
-          },
-          "title": {
-            "type": "string",
-            "description": "Title of the OpenAPI spec. Use tool 'list-specs' or 'search-endpoints' to see available specs."
-          }
-        },
-        "required": [
-          "harRequest",
-          "title"
-        ]
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": true
-      },
-      "schemaFingerprint": "7c6cb47bd1059e60"
-    },
     {
       "name": "fetch",
       "title": "Fetch Documentation Page",
@@ -190,94 +56,6 @@
       "schemaFingerprint": "93b952461a542893"
     },
     {
-      "name": "get-endpoint",
-      "title": "Get Endpoint Details",
-      "description": "Gets detailed information about a specific API endpoint, including security schemes and servers. For a large endpoint, ask for only the request body or some responses.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "path": {
-            "type": "string",
-            "description": "The API endpoint path (e.g. /api/v1/users)."
-          },
-          "method": {
-            "type": "string",
-            "description": "The HTTP method (e.g. GET, POST, PUT, DELETE)."
-          },
-          "requestBody": {
-            "description": "Return only the request body. Pair it with `responses` to get both.",
-            "type": "boolean"
-          },
-          "responses": {
-            "description": "Return only these responses, by their status key in the spec (e.g. [\"200\", \"4XX\", \"default\"]).",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "title": {
-            "type": "string",
-            "description": "Title of the OpenAPI spec. Use tool 'list-specs' or 'search-endpoints' to see available specs."
-          }
-        },
-        "required": [
-          "path",
-          "method",
-          "title"
-        ]
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "schemaFingerprint": "bba3bd1ddb7107ca"
-    },
-    {
-      "name": "list-endpoints",
-      "title": "List API Endpoints",
-      "description": "Lists all API paths and their HTTP methods with summaries, organized by path. Results can be passed directly into 'get-endpoint'.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "Title of the OpenAPI spec. Use tool 'list-specs' or 'search-endpoints' to see available specs."
-          }
-        },
-        "required": [
-          "title"
-        ]
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "schemaFingerprint": "7ec291467e49b261"
-    },
-    {
-      "name": "list-specs",
-      "title": "List OpenAPI Specs",
-      "description": "Lists all available OpenAPI specs. Use the title to select a spec.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "schemaFingerprint": "efddc7bd8bbcef73"
-    },
-    {
       "name": "search",
       "title": "Search Documentation",
       "description": "Searches through documentation, including changelog entries, with the given search query, returning a list of results with ID, title, and URL.",
@@ -301,172 +79,13 @@
         "openWorldHint": false
       },
       "schemaFingerprint": "75bbf5108beb6478"
-    },
-    {
-      "name": "search-endpoints",
-      "title": "Search API Endpoints",
-      "description": "Performs a deep search through paths, operations, parameters, and response descriptions and examples to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, data models, or the endpoint that returns a given error message, based on search keywords. Results can be passed directly into 'get-endpoint'.",
-      "inputSchema": {
-        "type": "object",
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "pattern": {
-            "type": "string",
-            "description": "Search pattern (case-insensitive)"
-          }
-        },
-        "required": [
-          "pattern"
-        ]
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "schemaFingerprint": "b6566c5b07df4454"
     }
   ],
-  "toolCount": 7,
-  "fingerprint": "8baf0f4c63fc7020",
+  "toolCount": 2,
+  "fingerprint": "4f2fbef8401d40d9",
   "lastGood": {
-    "at": "2026-12-17T22:10:49.101Z",
+    "at": "2026-12-18T05:30:53.235Z",
     "tools": [
-      {
-        "name": "execute-request",
-        "title": "Execute API Request",
-        "description": "Executes an API request with a given HAR request object.",
-        "inputSchema": {
-          "type": "object",
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "properties": {
-            "harRequest": {
-              "type": "object",
-              "properties": {
-                "method": {
-                  "type": "string",
-                  "description": "options, get, head, patch, post, put, delete"
-                },
-                "url": {
-                  "type": "string",
-                  "format": "uri",
-                  "description": "full url to call"
-                },
-                "headers": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string"
-                      },
-                      "value": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "name",
-                      "value"
-                    ]
-                  }
-                },
-                "postData": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "mimeType": {
-                          "type": "string",
-                          "description": "e.g. application/json, text/plain"
-                        },
-                        "text": {
-                          "type": "string",
-                          "description": "Raw request body as a string"
-                        }
-                      },
-                      "required": [
-                        "mimeType",
-                        "text"
-                      ]
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "mimeType": {
-                          "type": "string",
-                          "description": "e.g. multipart/form-data, application/x-www-form-urlencoded. Use multipart/form-data for form submissions."
-                        },
-                        "params": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "name": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "name"
-                            ]
-                          },
-                          "description": "Form parameters. Use this instead of text for multipart/form-data and url-encoded requests."
-                        }
-                      },
-                      "required": [
-                        "mimeType",
-                        "params"
-                      ]
-                    }
-                  ]
-                },
-                "queryString": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string"
-                      },
-                      "value": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "name",
-                      "value"
-                    ]
-                  }
-                }
-              },
-              "required": [
-                "method",
-                "url"
-              ],
-              "description": "HAR request object"
-            },
-            "title": {
-              "type": "string",
-              "description": "Title of the OpenAPI spec. Use tool 'list-specs' or 'search-endpoints' to see available specs."
-            }
-          },
-          "required": [
-            "harRequest",
-            "title"
-          ]
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": false,
-          "destructiveHint": true,
-          "idempotentHint": false,
-          "openWorldHint": true
-        },
-        "schemaFingerprint": "7c6cb47bd1059e60"
-      },
       {
         "name": "fetch",
         "title": "Fetch Documentation Page",
@@ -501,94 +120,6 @@
         "schemaFingerprint": "93b952461a542893"
       },
       {
-        "name": "get-endpoint",
-        "title": "Get Endpoint Details",
-        "description": "Gets detailed information about a specific API endpoint, including security schemes and servers. For a large endpoint, ask for only the request body or some responses.",
-        "inputSchema": {
-          "type": "object",
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "properties": {
-            "path": {
-              "type": "string",
-              "description": "The API endpoint path (e.g. /api/v1/users)."
-            },
-            "method": {
-              "type": "string",
-              "description": "The HTTP method (e.g. GET, POST, PUT, DELETE)."
-            },
-            "requestBody": {
-              "description": "Return only the request body. Pair it with `responses` to get both.",
-              "type": "boolean"
-            },
-            "responses": {
-              "description": "Return only these responses, by their status key in the spec (e.g. [\"200\", \"4XX\", \"default\"]).",
-              "minItems": 1,
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "title": {
-              "type": "string",
-              "description": "Title of the OpenAPI spec. Use tool 'list-specs' or 'search-endpoints' to see available specs."
-            }
-          },
-          "required": [
-            "path",
-            "method",
-            "title"
-          ]
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "openWorldHint": false
-        },
-        "schemaFingerprint": "bba3bd1ddb7107ca"
-      },
-      {
-        "name": "list-endpoints",
-        "title": "List API Endpoints",
-        "description": "Lists all API paths and their HTTP methods with summaries, organized by path. Results can be passed directly into 'get-endpoint'.",
-        "inputSchema": {
-          "type": "object",
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "properties": {
-            "title": {
-              "type": "string",
-              "description": "Title of the OpenAPI spec. Use tool 'list-specs' or 'search-endpoints' to see available specs."
-            }
-          },
-          "required": [
-            "title"
-          ]
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "openWorldHint": false
-        },
-        "schemaFingerprint": "7ec291467e49b261"
-      },
-      {
-        "name": "list-specs",
-        "title": "List OpenAPI Specs",
-        "description": "Lists all available OpenAPI specs. Use the title to select a spec.",
-        "inputSchema": {
-          "type": "object",
-          "properties": {}
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "openWorldHint": false
-        },
-        "schemaFingerprint": "efddc7bd8bbcef73"
-      },
-      {
         "name": "search",
         "title": "Search Documentation",
         "description": "Searches through documentation, including changelog entries, with the given search query, returning a list of results with ID, title, and URL.",
@@ -612,45 +143,20 @@
           "openWorldHint": false
         },
         "schemaFingerprint": "75bbf5108beb6478"
-      },
-      {
-        "name": "search-endpoints",
-        "title": "Search API Endpoints",
-        "description": "Performs a deep search through paths, operations, parameters, and response descriptions and examples to discover relevant API endpoints. Use this tool to find specific API capabilities, required parameters, data models, or the endpoint that returns a given error message, based on search keywords. Results can be passed directly into 'get-endpoint'.",
-        "inputSchema": {
-          "type": "object",
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "properties": {
-            "pattern": {
-              "type": "string",
-              "description": "Search pattern (case-insensitive)"
-            }
-          },
-          "required": [
-            "pattern"
-          ]
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "openWorldHint": false
-        },
-        "schemaFingerprint": "b6566c5b07df4454"
       }
     ],
-    "fingerprint": "8baf0f4c63fc7020",
+    "fingerprint": "4f2fbef8401d40d9",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-17T22:10:49.101Z",
-  "lastOkAt": "2026-12-17T22:10:49.101Z",
-  "lastChangedAt": "2026-12-15T14:01:39.702Z",
-  "changeCount": 3,
+  "lastCheckedAt": "2026-12-18T05:30:53.235Z",
+  "lastOkAt": "2026-12-18T05:30:53.235Z",
+  "lastChangedAt": "2026-12-18T05:30:53.235Z",
+  "changeCount": 4,
   "card": {
     "id": "mercury-docs",
     "cardUrl": "https://docs.mercury.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-17T22:10:49.101Z",
+    "at": "2026-12-18T05:30:53.235Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -671,7 +177,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-17T22:10:49.101Z",
+      "at": "2026-12-18T05:30:53.235Z",
       "declaredUrl": "https://docs.mercury.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.mercury.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
