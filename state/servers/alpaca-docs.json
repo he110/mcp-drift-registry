@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-19T21:25:39.867Z",
+    "at": "2026-12-20T05:12:14.223Z",
     "declaredUrl": "https://docs.alpaca.markets/mcp",
     "observedUrl": "https://docs.alpaca.markets/mcp",
     "urlMatchesDeclared": true,
@@ -181,7 +181,7 @@
   "toolCount": 5,
   "fingerprint": "b920b498f0502759",
   "lastGood": {
-    "at": "2026-12-19T21:25:39.867Z",
+    "at": "2026-12-20T05:12:14.223Z",
     "tools": [
       {
         "name": "fetch",
@@ -343,14 +343,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-19T21:25:39.867Z",
-  "lastOkAt": "2026-12-19T21:25:39.867Z",
+  "lastCheckedAt": "2026-12-20T05:12:14.223Z",
+  "lastOkAt": "2026-12-20T05:12:14.223Z",
   "lastChangedAt": "2026-12-15T14:01:39.702Z",
   "changeCount": 6,
   "card": {
     "id": "alpaca-docs",
     "cardUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
-    "at": "2026-12-19T21:25:39.867Z",
+    "at": "2026-12-20T05:12:14.223Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -371,7 +371,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-19T21:25:39.867Z",
+      "at": "2026-12-20T05:12:14.223Z",
       "declaredUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.alpaca.markets/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
