@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-20T12:28:59.408Z",
+    "at": "2026-12-20T21:41:49.130Z",
     "declaredUrl": "https://docs.readme.com/mcp",
     "observedUrl": "https://docs.readme.com/mcp",
     "urlMatchesDeclared": true,
@@ -410,7 +410,7 @@
   "toolCount": 10,
   "fingerprint": "223a343343e71fc3",
   "lastGood": {
-    "at": "2026-12-20T12:28:59.408Z",
+    "at": "2026-12-20T21:41:49.130Z",
     "tools": [
       {
         "name": "draft-changelog",
@@ -801,14 +801,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-20T12:28:59.408Z",
-  "lastOkAt": "2026-12-20T12:28:59.408Z",
+  "lastCheckedAt": "2026-12-20T21:41:49.130Z",
+  "lastOkAt": "2026-12-20T21:41:49.130Z",
   "lastChangedAt": "2026-12-15T14:01:39.702Z",
   "changeCount": 12,
   "card": {
     "id": "readme-docs",
     "cardUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-20T12:28:59.408Z",
+    "at": "2026-12-20T21:41:49.130Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -829,7 +829,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-20T12:28:59.408Z",
+      "at": "2026-12-20T21:41:49.130Z",
       "declaredUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
