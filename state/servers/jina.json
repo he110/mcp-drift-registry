@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-20T05:12:14.223Z",
+    "at": "2026-12-20T12:28:59.408Z",
     "declaredUrl": "https://mcp.jina.ai/sse",
     "observedUrl": "https://mcp.jina.ai/sse",
     "urlMatchesDeclared": true,
@@ -25,7 +25,7 @@
     {
       "name": "capture_screenshot_url",
       "title": null,
-      "description": "Screenshot a page as base64 JPEG. Use when the page must be seen rather than read. An image URL is returned as the image itself.",
+      "description": "Screenshot a page as base64 JPEG. Use for charts, layouts, or visuals that must be seen rather than read. An image URL is returned as the image itself.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -260,7 +260,7 @@
           },
           "question": {
             "type": "string",
-            "description": "Return only the passages answering this question, instead of the full body. Omit for the whole page."
+            "description": "Return only the passages answering this question, instead of the full body. Omit for tables, code, or the whole page."
           },
           "chunk_size": {
             "type": "integer",
@@ -300,7 +300,7 @@
       },
       "outputSchema": null,
       "annotations": null,
-      "schemaFingerprint": "4ee1bd42dd37342a"
+      "schemaFingerprint": "5744ca419dc45706"
     },
     {
       "name": "search_arxiv",
@@ -639,14 +639,14 @@
     }
   ],
   "toolCount": 14,
-  "fingerprint": "e5a4b6b87c23ddd9",
+  "fingerprint": "298f99b21e3be1f4",
   "lastGood": {
-    "at": "2026-12-20T05:12:14.223Z",
+    "at": "2026-12-20T12:28:59.408Z",
     "tools": [
       {
         "name": "capture_screenshot_url",
         "title": null,
-        "description": "Screenshot a page as base64 JPEG. Use when the page must be seen rather than read. An image URL is returned as the image itself.",
+        "description": "Screenshot a page as base64 JPEG. Use for charts, layouts, or visuals that must be seen rather than read. An image URL is returned as the image itself.",
         "inputSchema": {
           "type": "object",
           "properties": {
@@ -881,7 +881,7 @@
             },
             "question": {
               "type": "string",
-              "description": "Return only the passages answering this question, instead of the full body. Omit for the whole page."
+              "description": "Return only the passages answering this question, instead of the full body. Omit for tables, code, or the whole page."
             },
             "chunk_size": {
               "type": "integer",
@@ -921,7 +921,7 @@
         },
         "outputSchema": null,
         "annotations": null,
-        "schemaFingerprint": "4ee1bd42dd37342a"
+        "schemaFingerprint": "5744ca419dc45706"
       },
       {
         "name": "search_arxiv",
@@ -1259,25 +1259,25 @@
         "schemaFingerprint": "85bb3d8f281912b3"
       }
     ],
-    "fingerprint": "e5a4b6b87c23ddd9",
+    "fingerprint": "298f99b21e3be1f4",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-20T05:12:14.223Z",
-  "lastOkAt": "2026-12-20T05:12:14.223Z",
-  "lastChangedAt": "2026-12-16T21:09:43.212Z",
-  "changeCount": 6,
+  "lastCheckedAt": "2026-12-20T12:28:59.408Z",
+  "lastOkAt": "2026-12-20T12:28:59.408Z",
+  "lastChangedAt": "2026-12-20T12:28:59.408Z",
+  "changeCount": 7,
   "card": {
     "id": "jina",
     "cardUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
-    "at": "2026-12-20T05:12:14.223Z",
+    "at": "2026-12-20T12:28:59.408Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
     "card": {
       "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
       "name": "ai.jina/mcp",
-      "version": "1.17.0",
+      "version": "1.17.1",
       "endpoints": [
         "https://mcp.jina.ai/v1"
       ],
@@ -1291,7 +1291,7 @@
       "toolCount": 0
     },
     "provenance": {
-      "at": "2026-12-20T05:12:14.223Z",
+      "at": "2026-12-20T12:28:59.408Z",
       "declaredUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
