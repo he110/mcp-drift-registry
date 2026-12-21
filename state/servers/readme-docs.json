@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-20T21:41:49.130Z",
+    "at": "2026-12-21T05:48:45.622Z",
     "declaredUrl": "https://docs.readme.com/mcp",
     "observedUrl": "https://docs.readme.com/mcp",
     "urlMatchesDeclared": true,
@@ -22,22 +22,6 @@
     "refused": null
   },
   "tools": [
-    {
-      "name": "draft-changelog",
-      "title": "Draft Changelog",
-      "description": "Generate a polished changelog draft from merged GitHub PRs. Fetches PRs from the specified repository, filters out internal/non-customer-facing changes, categorizes the rest, and returns formatted Markdown ready for publishing to ReadMe.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "schemaFingerprint": "efddc7bd8bbcef73"
-    },
     {
       "name": "execute-request",
       "title": "Execute API Request",
@@ -389,45 +373,13 @@
         "openWorldHint": false
       },
       "schemaFingerprint": "404e0e98c7e8cfed"
-    },
-    {
-      "name": "update-docs",
-      "title": "Update Docs",
-      "description": "Use this tool whenever you need to update documentation. ",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "outputSchema": null,
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "schemaFingerprint": "efddc7bd8bbcef73"
     }
   ],
-  "toolCount": 10,
-  "fingerprint": "223a343343e71fc3",
+  "toolCount": 8,
+  "fingerprint": "6a7ae3f2aad50855",
   "lastGood": {
-    "at": "2026-12-20T21:41:49.130Z",
+    "at": "2026-12-21T05:48:45.622Z",
     "tools": [
-      {
-        "name": "draft-changelog",
-        "title": "Draft Changelog",
-        "description": "Generate a polished changelog draft from merged GitHub PRs. Fetches PRs from the specified repository, filters out internal/non-customer-facing changes, categorizes the rest, and returns formatted Markdown ready for publishing to ReadMe.",
-        "inputSchema": {
-          "type": "object",
-          "properties": {}
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "openWorldHint": false
-        },
-        "schemaFingerprint": "efddc7bd8bbcef73"
-      },
       {
         "name": "execute-request",
         "title": "Execute API Request",
@@ -779,36 +731,20 @@
           "openWorldHint": false
         },
         "schemaFingerprint": "404e0e98c7e8cfed"
-      },
-      {
-        "name": "update-docs",
-        "title": "Update Docs",
-        "description": "Use this tool whenever you need to update documentation. ",
-        "inputSchema": {
-          "type": "object",
-          "properties": {}
-        },
-        "outputSchema": null,
-        "annotations": {
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "openWorldHint": false
-        },
-        "schemaFingerprint": "efddc7bd8bbcef73"
       }
     ],
-    "fingerprint": "223a343343e71fc3",
+    "fingerprint": "6a7ae3f2aad50855",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-20T21:41:49.130Z",
-  "lastOkAt": "2026-12-20T21:41:49.130Z",
-  "lastChangedAt": "2026-12-15T14:01:39.702Z",
-  "changeCount": 12,
+  "lastCheckedAt": "2026-12-21T05:48:45.622Z",
+  "lastOkAt": "2026-12-21T05:48:45.622Z",
+  "lastChangedAt": "2026-12-21T05:48:45.622Z",
+  "changeCount": 13,
   "card": {
     "id": "readme-docs",
     "cardUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-20T21:41:49.130Z",
+    "at": "2026-12-21T05:48:45.622Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -829,7 +765,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-20T21:41:49.130Z",
+      "at": "2026-12-21T05:48:45.622Z",
       "declaredUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

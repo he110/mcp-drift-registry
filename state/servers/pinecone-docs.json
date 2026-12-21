@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-20T21:41:49.130Z",
+    "at": "2026-12-21T05:48:45.622Z",
     "declaredUrl": "https://docs.pinecone.io/mcp",
     "observedUrl": "https://docs.pinecone.io/mcp",
     "urlMatchesDeclared": true,
@@ -118,7 +118,7 @@
   "toolCount": 3,
   "fingerprint": "383202c655dbec75",
   "lastGood": {
-    "at": "2026-12-20T21:41:49.130Z",
+    "at": "2026-12-21T05:48:45.622Z",
     "tools": [
       {
         "name": "query_docs_filesystem_pinecone_docs",
@@ -217,14 +217,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-20T21:41:49.130Z",
-  "lastOkAt": "2026-12-20T21:41:49.130Z",
+  "lastCheckedAt": "2026-12-21T05:48:45.622Z",
+  "lastOkAt": "2026-12-21T05:48:45.622Z",
   "lastChangedAt": "2026-12-16T21:09:43.212Z",
   "changeCount": 63,
   "card": {
     "id": "pinecone-docs",
     "cardUrl": "https://docs.pinecone.io/.well-known/mcp/server-card.json",
-    "at": "2026-12-20T21:41:49.130Z",
+    "at": "2026-12-21T05:48:45.622Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -300,7 +300,7 @@
       "toolCount": 3
     },
     "provenance": {
-      "at": "2026-12-20T21:41:49.130Z",
+      "at": "2026-12-21T05:48:45.622Z",
       "declaredUrl": "https://docs.pinecone.io/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.pinecone.io/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
