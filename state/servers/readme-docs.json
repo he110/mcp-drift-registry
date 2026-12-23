@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-23T13:57:05.729Z",
+    "at": "2026-12-23T23:06:44.884Z",
     "declaredUrl": "https://docs.readme.com/mcp",
     "observedUrl": "https://docs.readme.com/mcp",
     "urlMatchesDeclared": true,
@@ -378,7 +378,7 @@
   "toolCount": 8,
   "fingerprint": "6a7ae3f2aad50855",
   "lastGood": {
-    "at": "2026-12-23T13:57:05.729Z",
+    "at": "2026-12-23T23:06:44.884Z",
     "tools": [
       {
         "name": "execute-request",
@@ -737,14 +737,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-23T13:57:05.729Z",
-  "lastOkAt": "2026-12-23T13:57:05.729Z",
+  "lastCheckedAt": "2026-12-23T23:06:44.884Z",
+  "lastOkAt": "2026-12-23T23:06:44.884Z",
   "lastChangedAt": "2026-12-21T05:48:45.622Z",
   "changeCount": 13,
   "card": {
     "id": "readme-docs",
     "cardUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
-    "at": "2026-12-23T13:57:05.729Z",
+    "at": "2026-12-23T23:06:44.884Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -765,7 +765,7 @@
       "toolCount": null
     },
     "provenance": {
-      "at": "2026-12-23T13:57:05.729Z",
+      "at": "2026-12-23T23:06:44.884Z",
       "declaredUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "observedUrl": "https://docs.readme.com/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
