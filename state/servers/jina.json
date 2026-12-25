@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-25T14:03:48.057Z",
+    "at": "2026-12-25T23:00:28.593Z",
     "declaredUrl": "https://mcp.jina.ai/sse",
     "observedUrl": "https://mcp.jina.ai/sse",
     "urlMatchesDeclared": true,
@@ -24,9 +24,10 @@
   "tools": [
     {
       "name": "capture_screenshot_url",
-      "title": null,
+      "title": "Capture Page Screenshot",
       "description": "Screenshot a page as base64 JPEG. Use for charts, layouts, or visuals that must be seen rather than read. An image URL is returned as the image itself.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "url": {
@@ -34,38 +35,45 @@
             "format": "uri"
           },
           "firstScreenOnly": {
-            "type": "boolean",
             "default": false,
-            "description": "Capture only the first screen instead of the full page. Faster."
+            "description": "Capture only the first screen instead of the full page. Faster.",
+            "type": "boolean"
           },
           "return_url": {
-            "type": "boolean",
             "default": false,
-            "description": "Return URLs instead of base64 images."
+            "description": "Return URLs instead of base64 images.",
+            "type": "boolean"
           }
         },
         "required": [
           "url"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Capture Page Screenshot",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "schemaFingerprint": "4bc84c3e7ab6e677"
     },
     {
       "name": "decide",
-      "title": null,
+      "title": "Answer Closed Questions",
       "description": "Answer closed questions about a state (a message, a page, a tool call about to run) with jina-decision-v1, with a probability for every answer offered. A question is a choice among options you name, a yes/no, or a score on levels you define. Use to classify, route, grade or filter, and to check untrusted text for prompt injection or unsafe actions. Not for open-ended answers.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "state": {
-            "type": "string",
-            "description": "What the questions are about, as text; structured data as JSON. Put in everything a question needs. At most 32767 tokens with each question, so send longer text in parts. No images."
+            "description": "What the questions are about, as text; structured data as JSON. Put in everything a question needs. At most 32767 tokens with each question, so send longer text in parts. No images.",
+            "type": "string"
           },
           "questions": {
+            "description": "The questions. Each is answered on its own, from the state alone.",
             "type": "array",
             "items": {
               "type": "object",
@@ -84,10 +92,11 @@
                   "description": "choice: one of the options in `criteria`. noul: yes or no, answered as the probability of yes. score: a level on the scale in `criteria`, answered as the expected level counted from 0. An answer is always one of those offered: where the state may not say, ask a choice with a `not stated` option, since a noul guesses, mostly no."
                 },
                 "instructions": {
-                  "type": "string",
-                  "description": "The question."
+                  "description": "The question.",
+                  "type": "string"
                 },
                 "criteria": {
+                  "description": "choice: 2 to 255 options, as an object from each option name to what it covers, such as {\"billing\": \"charges and refunds\", \"other\": \"none of these\"}, or as a list of names; add one such as `other` or `not stated` when none of yours may apply. score: a list of 2 to 10 level descriptions, lowest first. noul: optional {\"true\": ..., \"false\": ...} saying what yes and no mean.",
                   "anyOf": [
                     {
                       "type": "object",
@@ -101,8 +110,7 @@
                         "type": "string"
                       }
                     }
-                  ],
-                  "description": "choice: 2 to 255 options, as an object from each option name to what it covers, such as {\"billing\": \"charges and refunds\", \"other\": \"none of these\"}, or as a list of names; add one such as `other` or `not stated` when none of yours may apply. score: a list of 2 to 10 level descriptions, lowest first. noul: optional {\"true\": ..., \"false\": ...} saying what yes and no mean."
+                  ]
                 }
               },
               "required": [
@@ -110,95 +118,113 @@
                 "type"
               ],
               "additionalProperties": false
-            },
-            "description": "The questions. Each is answered on its own, from the state alone."
+            }
           }
         },
         "required": [
           "state",
           "questions"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Answer Closed Questions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "schemaFingerprint": "51b0764b96236ec5"
     },
     {
       "name": "deduplicate_strings",
-      "title": null,
+      "title": "Deduplicate Strings",
       "description": "Select the top-k semantically distinct strings from a list, dropping near-duplicates.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "strings": {
+            "minItems": 1,
+            "maxItems": 1000,
             "type": "array",
             "items": {
               "type": "string"
             },
-            "minItems": 1,
-            "maxItems": 1000,
             "description": "Strings to deduplicate, up to 1000."
           },
           "k": {
+            "description": "How many to keep. Omit to pick k automatically from diminishing returns.",
             "type": "integer",
             "minimum": 1,
-            "description": "How many to keep. Omit to pick k automatically from diminishing returns."
+            "maximum": 9007199254740991
           }
         },
         "required": [
           "strings"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
-      "schemaFingerprint": "4a78a9d0c16a5d78"
+      "annotations": {
+        "title": "Deduplicate Strings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "schemaFingerprint": "b2331d55e0831338"
     },
     {
       "name": "extract_pdf",
-      "title": null,
+      "title": "Extract PDF",
       "description": "Extract figures, tables and equations from a PDF as images, by arXiv id or URL.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "id": {
-            "type": "string",
-            "description": "arXiv id, e.g. '2301.12345'. Give id or url."
+            "description": "arXiv id, e.g. '2301.12345'. Give id or url.",
+            "type": "string"
           },
           "url": {
+            "description": "PDF URL on arxiv.org, ssrn.com, openreview.net or aclanthology.org; other hosts are refused. Give id or url.",
             "type": "string",
-            "format": "uri",
-            "description": "PDF URL on arxiv.org, ssrn.com, openreview.net or aclanthology.org; other hosts are refused. Give id or url."
+            "format": "uri"
           },
           "max_edge": {
-            "type": "number",
             "default": 1024,
-            "description": "Longest image edge in pixels, default 1024."
+            "description": "Longest image edge in pixels, default 1024.",
+            "type": "number"
           },
           "type": {
-            "type": "string",
-            "description": "Comma-separated types to keep: figure, table, equation. Default all."
+            "description": "Comma-separated types to keep: figure, table, equation. Default all.",
+            "type": "string"
           },
           "safety_filter": {
-            "type": "boolean",
-            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+            "type": "boolean"
           }
         },
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Extract PDF",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "schemaFingerprint": "628a02017ff72f5f"
     },
     {
       "name": "guess_datetime_url",
-      "title": null,
+      "title": "Guess Page Datetime",
       "description": "Guess when a page was published or last updated, with a confidence score. Checks HTTP headers, metadata, Schema.org, visible dates, feeds and sitemaps.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "url": {
@@ -209,16 +235,21 @@
         "required": [
           "url"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Guess Page Datetime",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "schemaFingerprint": "79ebcbbaedd8dab1"
     },
     {
       "name": "primer",
-      "title": null,
+      "title": "Get Session Context",
       "description": "Current time, user location and network environment for the session. Use before answering anything time- or location-dependent.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -226,14 +257,21 @@
         "properties": {}
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Get Session Context",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "schemaFingerprint": "7a014b717a77aac9"
     },
     {
       "name": "read_url",
-      "title": null,
+      "title": "Read URL",
       "description": "Fetch a URL (page or PDF) as clean markdown. Pass `question` to get only the passages answering it instead of the whole page - far cheaper than reading the full body into context.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "url": {
@@ -243,74 +281,81 @@
                 "format": "uri"
               },
               {
+                "minItems": 1,
+                "maxItems": 5,
                 "type": "array",
                 "items": {
                   "type": "string",
                   "format": "uri"
-                },
-                "minItems": 1,
-                "maxItems": 5
+                }
               }
             ],
             "description": "Page or PDF URL, or up to 5 URLs to read in parallel."
           },
           "withAllLinks": {
-            "type": "boolean",
-            "description": "Also return every link on the page."
+            "description": "Also return every link on the page.",
+            "type": "boolean"
           },
           "withAllImages": {
-            "type": "boolean",
-            "description": "Also return every image on the page."
+            "description": "Also return every image on the page.",
+            "type": "boolean"
           },
           "question": {
-            "type": "string",
-            "description": "Return only the passages answering this question, instead of the full body. Omit for tables, code, or the whole page."
+            "description": "Return only the passages answering this question, instead of the full body. Omit for tables, code, or the whole page.",
+            "type": "string"
           },
           "chunk_size": {
+            "description": "Passage size in words, default 100. Larger gives more surrounding context, smaller pinpoints the answer. Comparable across scripts. Needs `question`.",
             "type": "integer",
             "minimum": 1,
-            "maximum": 4096,
-            "description": "Passage size in words, default 100. Larger gives more surrounding context, smaller pinpoints the answer. Comparable across scripts. Needs `question`."
+            "maximum": 4096
           },
           "topk": {
+            "description": "Passages to return, default 1. Needs `question`.",
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "description": "Passages to return, default 1. Needs `question`."
+            "maximum": 50
           },
           "ocr": {
-            "type": "boolean",
-            "description": "Read the rendered page as an image with jina-ocr-v1 instead of its HTML. Use for scanned documents and PDFs whose text is not in the markup, and to keep formulas and table structure. Parses ONE page per call, page 1 unless `page` says otherwise, and costs about 40x the tokens per page, so leave off unless the HTML path has failed you."
+            "description": "Read the rendered page as an image with jina-ocr-v1 instead of its HTML. Use for scanned documents and PDFs whose text is not in the markup, and to keep formulas and table structure. Parses ONE page per call, page 1 unless `page` says otherwise, and costs about 40x the tokens per page, so leave off unless the HTML path has failed you.",
+            "type": "boolean"
           },
           "page": {
+            "description": "Which page the OCR pass should parse, 1-based. Needs `ocr`; the HTML path returns the whole document at once.",
             "type": "integer",
             "minimum": 1,
-            "description": "Which page the OCR pass should parse, 1-based. Needs `ocr`; the HTML path returns the whole document at once."
+            "maximum": 9007199254740991
           },
           "verify": {
-            "type": "boolean",
-            "description": "Check that a passage answers `question`; if none does, the result says `answered: false`. Costs extra tokens. Default false."
+            "description": "Check that a passage answers `question`; if none does, the result says `answered: false`. Costs extra tokens. Default false.",
+            "type": "boolean"
           },
           "safety_filter": {
-            "type": "boolean",
-            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+            "type": "boolean"
           }
         },
         "required": [
           "url"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
-      "schemaFingerprint": "5744ca419dc45706"
+      "annotations": {
+        "title": "Read URL",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "schemaFingerprint": "d7c03dfba0148aed"
     },
     {
       "name": "search_arxiv",
-      "title": null,
+      "title": "Search arXiv",
       "description": "Search arXiv preprints (physics, maths, CS, quantitative biology and finance).",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
@@ -319,96 +364,108 @@
                 "type": "string"
               },
               {
+                "minItems": 1,
+                "maxItems": 5,
                 "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "minItems": 1,
-                "maxItems": 5
+                }
               }
             ]
           },
           "num": {
+            "default": 10,
             "type": "integer",
             "minimum": 1,
-            "maximum": 10,
-            "default": 10
+            "maximum": 10
           },
           "tbs": {
-            "type": "string",
-            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+            "type": "string"
           },
           "safety_filter": {
-            "type": "boolean",
-            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+            "type": "boolean"
           }
         },
         "required": [
           "query"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Search arXiv",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "schemaFingerprint": "b37d24fa054e1a9a"
     },
     {
       "name": "search_images",
-      "title": null,
+      "title": "Search Images",
       "description": "Search the web for images. Returns numbered results (title, size, image and page URLs) and their pictures drawn on numbered sheets, 12 to 16 to an image, so all can be compared at a glance.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
             "type": "string"
           },
           "num": {
+            "default": 10,
             "type": "integer",
             "minimum": 1,
-            "maximum": 50,
-            "default": 10
+            "maximum": 50
           },
           "return_url": {
-            "type": "boolean",
             "default": false,
-            "description": "Return URLs and metadata only, no pictures."
+            "description": "Return URLs and metadata only, no pictures.",
+            "type": "boolean"
           },
           "tbs": {
-            "type": "string",
-            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+            "type": "string"
           },
           "location": {
             "type": "string"
           },
           "gl": {
-            "type": "string",
-            "description": "Country code, e.g. 'de'."
+            "description": "Country code, e.g. 'de'.",
+            "type": "string"
           },
           "hl": {
-            "type": "string",
-            "description": "Language code, e.g. 'zh-cn'."
+            "description": "Language code, e.g. 'zh-cn'.",
+            "type": "string"
           },
           "safety_filter": {
-            "type": "boolean",
-            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+            "type": "boolean"
           }
         },
         "required": [
           "query"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Search Images",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "schemaFingerprint": "7ce00ed98753d593"
     },
     {
       "name": "search_jina_blog",
-      "title": null,
+      "title": "Search Jina Blog",
       "description": "Search Jina AI's news and blog at jina.ai/news: product announcements, model releases, technical write-ups.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
@@ -417,45 +474,51 @@
                 "type": "string"
               },
               {
+                "minItems": 1,
+                "maxItems": 5,
                 "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "minItems": 1,
-                "maxItems": 5
+                }
               }
             ]
           },
           "num": {
+            "default": 30,
             "type": "integer",
             "minimum": 1,
-            "maximum": 100,
-            "default": 30
+            "maximum": 100
           },
           "tbs": {
-            "type": "string",
-            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+            "type": "string"
           },
           "safety_filter": {
-            "type": "boolean",
-            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+            "type": "boolean"
           }
         },
         "required": [
           "query"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Search Jina Blog",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "schemaFingerprint": "d919e820589071de"
     },
     {
       "name": "search_ssrn",
-      "title": null,
+      "title": "Search SSRN",
       "description": "Search SSRN working papers (social science, economics, law, finance, management).",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
@@ -464,45 +527,51 @@
                 "type": "string"
               },
               {
+                "minItems": 1,
+                "maxItems": 5,
                 "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "minItems": 1,
-                "maxItems": 5
+                }
               }
             ]
           },
           "num": {
+            "default": 10,
             "type": "integer",
             "minimum": 1,
-            "maximum": 10,
-            "default": 10
+            "maximum": 10
           },
           "tbs": {
-            "type": "string",
-            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+            "type": "string"
           },
           "safety_filter": {
-            "type": "boolean",
-            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+            "type": "boolean"
           }
         },
         "required": [
           "query"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Search SSRN",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "schemaFingerprint": "b37d24fa054e1a9a"
     },
     {
       "name": "search_web",
-      "title": null,
+      "title": "Search Web",
       "description": "Search the web. Returns titles, URLs and search-engine snippets.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
@@ -511,61 +580,67 @@
                 "type": "string"
               },
               {
+                "minItems": 1,
+                "maxItems": 5,
                 "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "minItems": 1,
-                "maxItems": 5
+                }
               }
             ]
           },
           "num": {
+            "default": 10,
             "type": "integer",
             "minimum": 1,
-            "maximum": 10,
-            "default": 10
+            "maximum": 10
           },
           "tbs": {
-            "type": "string",
-            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+            "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+            "type": "string"
           },
           "location": {
             "type": "string"
           },
           "gl": {
-            "type": "string",
-            "description": "Country code, e.g. 'de'."
+            "description": "Country code, e.g. 'de'.",
+            "type": "string"
           },
           "hl": {
-            "type": "string",
-            "description": "Language code, e.g. 'zh-cn'."
+            "description": "Language code, e.g. 'zh-cn'.",
+            "type": "string"
           },
           "safety_filter": {
-            "type": "boolean",
-            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+            "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+            "type": "boolean"
           }
         },
         "required": [
           "query"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
+      "annotations": {
+        "title": "Search Web",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "schemaFingerprint": "a8f6a3ff9a9ce25f"
     },
     {
       "name": "security_check",
-      "title": null,
+      "title": "Run Security Check",
       "description": "Run a named pack of closed security questions from jina-ai/security-questions with jina-decision-v1 and return thresholded labels. Covers prompt injection, tool and command guardrails, secret exfiltration, malicious skills, policy refusal, and security triage. Fetches the latest catalog with a bundled fallback. For your own questions use decide.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "state": {
-            "type": "string",
-            "description": "What to check, as text; structured data as a JSON object or list. Questions with state_format.kind=object require an object or its JSON string."
+            "description": "What to check, as text; structured data as a JSON object or list. Questions with state_format.kind=object require an object or its JSON string.",
+            "type": "string"
           },
           "pack": {
             "type": "string",
@@ -582,76 +657,90 @@
             "description": "Pack: direct-injection or indirect-injection for untrusted text and retrieved content; tool-guardrails or command-safety for proposed actions; secret-exfiltration for hidden prompt or credential disclosure; malicious-skills for skills and MCP tools; policy-refusal for safety policy; security-triage for vulnerability and log triage."
           },
           "question_ids": {
+            "description": "Subset of question ids from this pack; omit for all.",
+            "minItems": 1,
             "type": "array",
             "items": {
               "type": "string"
-            },
-            "minItems": 1,
-            "description": "Subset of question ids from this pack; omit for all."
+            }
           },
           "max_chars": {
+            "description": "Optional cap on state characters; longer states are cut and flagged truncated. Omit to send the full state.",
             "type": "integer",
             "minimum": 1,
-            "description": "Optional cap on state characters; longer states are cut and flagged truncated. Omit to send the full state."
+            "maximum": 9007199254740991
           }
         },
         "required": [
           "state",
           "pack"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
-      "schemaFingerprint": "6e9329087415a0d2"
+      "annotations": {
+        "title": "Run Security Check",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "schemaFingerprint": "ac78038d181b0dcb"
     },
     {
       "name": "sort_by_relevance",
-      "title": null,
+      "title": "Sort by Relevance",
       "description": "Rerank documents by relevance to a query, using Jina Reranker.",
       "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "query": {
             "type": "string"
           },
           "documents": {
+            "minItems": 1,
+            "maxItems": 1024,
             "type": "array",
             "items": {
               "type": "string"
             },
-            "minItems": 1,
-            "maxItems": 1024,
             "description": "Documents to rank, up to 1024."
           },
           "top_n": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 9007199254740991
           }
         },
         "required": [
           "query",
           "documents"
         ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "additionalProperties": false
       },
       "outputSchema": null,
-      "annotations": null,
-      "schemaFingerprint": "85bb3d8f281912b3"
+      "annotations": {
+        "title": "Sort by Relevance",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "schemaFingerprint": "a5f683bc86609858"
     }
   ],
   "toolCount": 14,
-  "fingerprint": "b176c8324d883c2a",
+  "fingerprint": "c0443717e9163f8f",
   "lastGood": {
-    "at": "2026-12-25T14:03:48.057Z",
+    "at": "2026-12-25T23:00:28.593Z",
     "tools": [
       {
         "name": "capture_screenshot_url",
-        "title": null,
+        "title": "Capture Page Screenshot",
         "description": "Screenshot a page as base64 JPEG. Use for charts, layouts, or visuals that must be seen rather than read. An image URL is returned as the image itself.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "url": {
@@ -659,38 +748,45 @@
               "format": "uri"
             },
             "firstScreenOnly": {
-              "type": "boolean",
               "default": false,
-              "description": "Capture only the first screen instead of the full page. Faster."
+              "description": "Capture only the first screen instead of the full page. Faster.",
+              "type": "boolean"
             },
             "return_url": {
-              "type": "boolean",
               "default": false,
-              "description": "Return URLs instead of base64 images."
+              "description": "Return URLs instead of base64 images.",
+              "type": "boolean"
             }
           },
           "required": [
             "url"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Capture Page Screenshot",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
         "schemaFingerprint": "4bc84c3e7ab6e677"
       },
       {
         "name": "decide",
-        "title": null,
+        "title": "Answer Closed Questions",
         "description": "Answer closed questions about a state (a message, a page, a tool call about to run) with jina-decision-v1, with a probability for every answer offered. A question is a choice among options you name, a yes/no, or a score on levels you define. Use to classify, route, grade or filter, and to check untrusted text for prompt injection or unsafe actions. Not for open-ended answers.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "state": {
-              "type": "string",
-              "description": "What the questions are about, as text; structured data as JSON. Put in everything a question needs. At most 32767 tokens with each question, so send longer text in parts. No images."
+              "description": "What the questions are about, as text; structured data as JSON. Put in everything a question needs. At most 32767 tokens with each question, so send longer text in parts. No images.",
+              "type": "string"
             },
             "questions": {
+              "description": "The questions. Each is answered on its own, from the state alone.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -709,10 +805,11 @@
                     "description": "choice: one of the options in `criteria`. noul: yes or no, answered as the probability of yes. score: a level on the scale in `criteria`, answered as the expected level counted from 0. An answer is always one of those offered: where the state may not say, ask a choice with a `not stated` option, since a noul guesses, mostly no."
                   },
                   "instructions": {
-                    "type": "string",
-                    "description": "The question."
+                    "description": "The question.",
+                    "type": "string"
                   },
                   "criteria": {
+                    "description": "choice: 2 to 255 options, as an object from each option name to what it covers, such as {\"billing\": \"charges and refunds\", \"other\": \"none of these\"}, or as a list of names; add one such as `other` or `not stated` when none of yours may apply. score: a list of 2 to 10 level descriptions, lowest first. noul: optional {\"true\": ..., \"false\": ...} saying what yes and no mean.",
                     "anyOf": [
                       {
                         "type": "object",
@@ -726,8 +823,7 @@
                           "type": "string"
                         }
                       }
-                    ],
-                    "description": "choice: 2 to 255 options, as an object from each option name to what it covers, such as {\"billing\": \"charges and refunds\", \"other\": \"none of these\"}, or as a list of names; add one such as `other` or `not stated` when none of yours may apply. score: a list of 2 to 10 level descriptions, lowest first. noul: optional {\"true\": ..., \"false\": ...} saying what yes and no mean."
+                    ]
                   }
                 },
                 "required": [
@@ -735,95 +831,113 @@
                   "type"
                 ],
                 "additionalProperties": false
-              },
-              "description": "The questions. Each is answered on its own, from the state alone."
+              }
             }
           },
           "required": [
             "state",
             "questions"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Answer Closed Questions",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
         "schemaFingerprint": "51b0764b96236ec5"
       },
       {
         "name": "deduplicate_strings",
-        "title": null,
+        "title": "Deduplicate Strings",
         "description": "Select the top-k semantically distinct strings from a list, dropping near-duplicates.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "strings": {
+              "minItems": 1,
+              "maxItems": 1000,
               "type": "array",
               "items": {
                 "type": "string"
               },
-              "minItems": 1,
-              "maxItems": 1000,
               "description": "Strings to deduplicate, up to 1000."
             },
             "k": {
+              "description": "How many to keep. Omit to pick k automatically from diminishing returns.",
               "type": "integer",
               "minimum": 1,
-              "description": "How many to keep. Omit to pick k automatically from diminishing returns."
+              "maximum": 9007199254740991
             }
           },
           "required": [
             "strings"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
-        "schemaFingerprint": "4a78a9d0c16a5d78"
+        "annotations": {
+          "title": "Deduplicate Strings",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "schemaFingerprint": "b2331d55e0831338"
       },
       {
         "name": "extract_pdf",
-        "title": null,
+        "title": "Extract PDF",
         "description": "Extract figures, tables and equations from a PDF as images, by arXiv id or URL.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "id": {
-              "type": "string",
-              "description": "arXiv id, e.g. '2301.12345'. Give id or url."
+              "description": "arXiv id, e.g. '2301.12345'. Give id or url.",
+              "type": "string"
             },
             "url": {
+              "description": "PDF URL on arxiv.org, ssrn.com, openreview.net or aclanthology.org; other hosts are refused. Give id or url.",
               "type": "string",
-              "format": "uri",
-              "description": "PDF URL on arxiv.org, ssrn.com, openreview.net or aclanthology.org; other hosts are refused. Give id or url."
+              "format": "uri"
             },
             "max_edge": {
-              "type": "number",
               "default": 1024,
-              "description": "Longest image edge in pixels, default 1024."
+              "description": "Longest image edge in pixels, default 1024.",
+              "type": "number"
             },
             "type": {
-              "type": "string",
-              "description": "Comma-separated types to keep: figure, table, equation. Default all."
+              "description": "Comma-separated types to keep: figure, table, equation. Default all.",
+              "type": "string"
             },
             "safety_filter": {
-              "type": "boolean",
-              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+              "type": "boolean"
             }
           },
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Extract PDF",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
         "schemaFingerprint": "628a02017ff72f5f"
       },
       {
         "name": "guess_datetime_url",
-        "title": null,
+        "title": "Guess Page Datetime",
         "description": "Guess when a page was published or last updated, with a confidence score. Checks HTTP headers, metadata, Schema.org, visible dates, feeds and sitemaps.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "url": {
@@ -834,16 +948,21 @@
           "required": [
             "url"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Guess Page Datetime",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
         "schemaFingerprint": "79ebcbbaedd8dab1"
       },
       {
         "name": "primer",
-        "title": null,
+        "title": "Get Session Context",
         "description": "Current time, user location and network environment for the session. Use before answering anything time- or location-dependent.",
         "inputSchema": {
           "$schema": "http://json-schema.org/draft-07/schema#",
@@ -851,14 +970,21 @@
           "properties": {}
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Get Session Context",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
         "schemaFingerprint": "7a014b717a77aac9"
       },
       {
         "name": "read_url",
-        "title": null,
+        "title": "Read URL",
         "description": "Fetch a URL (page or PDF) as clean markdown. Pass `question` to get only the passages answering it instead of the whole page - far cheaper than reading the full body into context.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "url": {
@@ -868,74 +994,81 @@
                   "format": "uri"
                 },
                 {
+                  "minItems": 1,
+                  "maxItems": 5,
                   "type": "array",
                   "items": {
                     "type": "string",
                     "format": "uri"
-                  },
-                  "minItems": 1,
-                  "maxItems": 5
+                  }
                 }
               ],
               "description": "Page or PDF URL, or up to 5 URLs to read in parallel."
             },
             "withAllLinks": {
-              "type": "boolean",
-              "description": "Also return every link on the page."
+              "description": "Also return every link on the page.",
+              "type": "boolean"
             },
             "withAllImages": {
-              "type": "boolean",
-              "description": "Also return every image on the page."
+              "description": "Also return every image on the page.",
+              "type": "boolean"
             },
             "question": {
-              "type": "string",
-              "description": "Return only the passages answering this question, instead of the full body. Omit for tables, code, or the whole page."
+              "description": "Return only the passages answering this question, instead of the full body. Omit for tables, code, or the whole page.",
+              "type": "string"
             },
             "chunk_size": {
+              "description": "Passage size in words, default 100. Larger gives more surrounding context, smaller pinpoints the answer. Comparable across scripts. Needs `question`.",
               "type": "integer",
               "minimum": 1,
-              "maximum": 4096,
-              "description": "Passage size in words, default 100. Larger gives more surrounding context, smaller pinpoints the answer. Comparable across scripts. Needs `question`."
+              "maximum": 4096
             },
             "topk": {
+              "description": "Passages to return, default 1. Needs `question`.",
               "type": "integer",
               "minimum": 1,
-              "maximum": 50,
-              "description": "Passages to return, default 1. Needs `question`."
+              "maximum": 50
             },
             "ocr": {
-              "type": "boolean",
-              "description": "Read the rendered page as an image with jina-ocr-v1 instead of its HTML. Use for scanned documents and PDFs whose text is not in the markup, and to keep formulas and table structure. Parses ONE page per call, page 1 unless `page` says otherwise, and costs about 40x the tokens per page, so leave off unless the HTML path has failed you."
+              "description": "Read the rendered page as an image with jina-ocr-v1 instead of its HTML. Use for scanned documents and PDFs whose text is not in the markup, and to keep formulas and table structure. Parses ONE page per call, page 1 unless `page` says otherwise, and costs about 40x the tokens per page, so leave off unless the HTML path has failed you.",
+              "type": "boolean"
             },
             "page": {
+              "description": "Which page the OCR pass should parse, 1-based. Needs `ocr`; the HTML path returns the whole document at once.",
               "type": "integer",
               "minimum": 1,
-              "description": "Which page the OCR pass should parse, 1-based. Needs `ocr`; the HTML path returns the whole document at once."
+              "maximum": 9007199254740991
             },
             "verify": {
-              "type": "boolean",
-              "description": "Check that a passage answers `question`; if none does, the result says `answered: false`. Costs extra tokens. Default false."
+              "description": "Check that a passage answers `question`; if none does, the result says `answered: false`. Costs extra tokens. Default false.",
+              "type": "boolean"
             },
             "safety_filter": {
-              "type": "boolean",
-              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+              "type": "boolean"
             }
           },
           "required": [
             "url"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
-        "schemaFingerprint": "5744ca419dc45706"
+        "annotations": {
+          "title": "Read URL",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "schemaFingerprint": "d7c03dfba0148aed"
       },
       {
         "name": "search_arxiv",
-        "title": null,
+        "title": "Search arXiv",
         "description": "Search arXiv preprints (physics, maths, CS, quantitative biology and finance).",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "query": {
@@ -944,96 +1077,108 @@
                   "type": "string"
                 },
                 {
+                  "minItems": 1,
+                  "maxItems": 5,
                   "type": "array",
                   "items": {
                     "type": "string"
-                  },
-                  "minItems": 1,
-                  "maxItems": 5
+                  }
                 }
               ]
             },
             "num": {
+              "default": 10,
               "type": "integer",
               "minimum": 1,
-              "maximum": 10,
-              "default": 10
+              "maximum": 10
             },
             "tbs": {
-              "type": "string",
-              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+              "type": "string"
             },
             "safety_filter": {
-              "type": "boolean",
-              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+              "type": "boolean"
             }
           },
           "required": [
             "query"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Search arXiv",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
         "schemaFingerprint": "b37d24fa054e1a9a"
       },
       {
         "name": "search_images",
-        "title": null,
+        "title": "Search Images",
         "description": "Search the web for images. Returns numbered results (title, size, image and page URLs) and their pictures drawn on numbered sheets, 12 to 16 to an image, so all can be compared at a glance.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "query": {
               "type": "string"
             },
             "num": {
+              "default": 10,
               "type": "integer",
               "minimum": 1,
-              "maximum": 50,
-              "default": 10
+              "maximum": 50
             },
             "return_url": {
-              "type": "boolean",
               "default": false,
-              "description": "Return URLs and metadata only, no pictures."
+              "description": "Return URLs and metadata only, no pictures.",
+              "type": "boolean"
             },
             "tbs": {
-              "type": "string",
-              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+              "type": "string"
             },
             "location": {
               "type": "string"
             },
             "gl": {
-              "type": "string",
-              "description": "Country code, e.g. 'de'."
+              "description": "Country code, e.g. 'de'.",
+              "type": "string"
             },
             "hl": {
-              "type": "string",
-              "description": "Language code, e.g. 'zh-cn'."
+              "description": "Language code, e.g. 'zh-cn'.",
+              "type": "string"
             },
             "safety_filter": {
-              "type": "boolean",
-              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+              "type": "boolean"
             }
           },
           "required": [
             "query"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Search Images",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
         "schemaFingerprint": "7ce00ed98753d593"
       },
       {
         "name": "search_jina_blog",
-        "title": null,
+        "title": "Search Jina Blog",
         "description": "Search Jina AI's news and blog at jina.ai/news: product announcements, model releases, technical write-ups.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "query": {
@@ -1042,45 +1187,51 @@
                   "type": "string"
                 },
                 {
+                  "minItems": 1,
+                  "maxItems": 5,
                   "type": "array",
                   "items": {
                     "type": "string"
-                  },
-                  "minItems": 1,
-                  "maxItems": 5
+                  }
                 }
               ]
             },
             "num": {
+              "default": 30,
               "type": "integer",
               "minimum": 1,
-              "maximum": 100,
-              "default": 30
+              "maximum": 100
             },
             "tbs": {
-              "type": "string",
-              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+              "type": "string"
             },
             "safety_filter": {
-              "type": "boolean",
-              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+              "type": "boolean"
             }
           },
           "required": [
             "query"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Search Jina Blog",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
         "schemaFingerprint": "d919e820589071de"
       },
       {
         "name": "search_ssrn",
-        "title": null,
+        "title": "Search SSRN",
         "description": "Search SSRN working papers (social science, economics, law, finance, management).",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "query": {
@@ -1089,45 +1240,51 @@
                   "type": "string"
                 },
                 {
+                  "minItems": 1,
+                  "maxItems": 5,
                   "type": "array",
                   "items": {
                     "type": "string"
-                  },
-                  "minItems": 1,
-                  "maxItems": 5
+                  }
                 }
               ]
             },
             "num": {
+              "default": 10,
               "type": "integer",
               "minimum": 1,
-              "maximum": 10,
-              "default": 10
+              "maximum": 10
             },
             "tbs": {
-              "type": "string",
-              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+              "type": "string"
             },
             "safety_filter": {
-              "type": "boolean",
-              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+              "type": "boolean"
             }
           },
           "required": [
             "query"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Search SSRN",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
         "schemaFingerprint": "b37d24fa054e1a9a"
       },
       {
         "name": "search_web",
-        "title": null,
+        "title": "Search Web",
         "description": "Search the web. Returns titles, URLs and search-engine snippets.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "query": {
@@ -1136,61 +1293,67 @@
                   "type": "string"
                 },
                 {
+                  "minItems": 1,
+                  "maxItems": 5,
                   "type": "array",
                   "items": {
                     "type": "string"
-                  },
-                  "minItems": 1,
-                  "maxItems": 5
+                  }
                 }
               ]
             },
             "num": {
+              "default": 10,
               "type": "integer",
               "minimum": 1,
-              "maximum": 10,
-              "default": 10
+              "maximum": 10
             },
             "tbs": {
-              "type": "string",
-              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year)."
+              "description": "Age limit: qdr:h, qdr:d, qdr:w, qdr:m, qdr:y (hour to year).",
+              "type": "string"
             },
             "location": {
               "type": "string"
             },
             "gl": {
-              "type": "string",
-              "description": "Country code, e.g. 'de'."
+              "description": "Country code, e.g. 'de'.",
+              "type": "string"
             },
             "hl": {
-              "type": "string",
-              "description": "Language code, e.g. 'zh-cn'."
+              "description": "Language code, e.g. 'zh-cn'.",
+              "type": "string"
             },
             "safety_filter": {
-              "type": "boolean",
-              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false."
+              "description": "Screen the returned text for prompt injection. Costs extra tokens. Default false.",
+              "type": "boolean"
             }
           },
           "required": [
             "query"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
+        "annotations": {
+          "title": "Search Web",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
         "schemaFingerprint": "a8f6a3ff9a9ce25f"
       },
       {
         "name": "security_check",
-        "title": null,
+        "title": "Run Security Check",
         "description": "Run a named pack of closed security questions from jina-ai/security-questions with jina-decision-v1 and return thresholded labels. Covers prompt injection, tool and command guardrails, secret exfiltration, malicious skills, policy refusal, and security triage. Fetches the latest catalog with a bundled fallback. For your own questions use decide.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "state": {
-              "type": "string",
-              "description": "What to check, as text; structured data as a JSON object or list. Questions with state_format.kind=object require an object or its JSON string."
+              "description": "What to check, as text; structured data as a JSON object or list. Questions with state_format.kind=object require an object or its JSON string.",
+              "type": "string"
             },
             "pack": {
               "type": "string",
@@ -1207,85 +1370,98 @@
               "description": "Pack: direct-injection or indirect-injection for untrusted text and retrieved content; tool-guardrails or command-safety for proposed actions; secret-exfiltration for hidden prompt or credential disclosure; malicious-skills for skills and MCP tools; policy-refusal for safety policy; security-triage for vulnerability and log triage."
             },
             "question_ids": {
+              "description": "Subset of question ids from this pack; omit for all.",
+              "minItems": 1,
               "type": "array",
               "items": {
                 "type": "string"
-              },
-              "minItems": 1,
-              "description": "Subset of question ids from this pack; omit for all."
+              }
             },
             "max_chars": {
+              "description": "Optional cap on state characters; longer states are cut and flagged truncated. Omit to send the full state.",
               "type": "integer",
               "minimum": 1,
-              "description": "Optional cap on state characters; longer states are cut and flagged truncated. Omit to send the full state."
+              "maximum": 9007199254740991
             }
           },
           "required": [
             "state",
             "pack"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
-        "schemaFingerprint": "6e9329087415a0d2"
+        "annotations": {
+          "title": "Run Security Check",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "schemaFingerprint": "ac78038d181b0dcb"
       },
       {
         "name": "sort_by_relevance",
-        "title": null,
+        "title": "Sort by Relevance",
         "description": "Rerank documents by relevance to a query, using Jina Reranker.",
         "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
           "properties": {
             "query": {
               "type": "string"
             },
             "documents": {
+              "minItems": 1,
+              "maxItems": 1024,
               "type": "array",
               "items": {
                 "type": "string"
               },
-              "minItems": 1,
-              "maxItems": 1024,
               "description": "Documents to rank, up to 1024."
             },
             "top_n": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 9007199254740991
             }
           },
           "required": [
             "query",
             "documents"
           ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
+          "additionalProperties": false
         },
         "outputSchema": null,
-        "annotations": null,
-        "schemaFingerprint": "85bb3d8f281912b3"
+        "annotations": {
+          "title": "Sort by Relevance",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "schemaFingerprint": "a5f683bc86609858"
       }
     ],
-    "fingerprint": "b176c8324d883c2a",
+    "fingerprint": "c0443717e9163f8f",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-25T14:03:48.057Z",
-  "lastOkAt": "2026-12-25T14:03:48.057Z",
-  "lastChangedAt": "2026-12-22T14:13:38.785Z",
-  "changeCount": 8,
+  "lastCheckedAt": "2026-12-25T23:00:28.593Z",
+  "lastOkAt": "2026-12-25T23:00:28.593Z",
+  "lastChangedAt": "2026-12-25T23:00:28.593Z",
+  "changeCount": 9,
   "card": {
     "id": "jina",
     "cardUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
-    "at": "2026-12-25T14:03:48.057Z",
+    "at": "2026-12-25T23:00:28.593Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
     "card": {
       "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
       "name": "ai.jina/mcp",
-      "version": "1.17.3",
+      "version": "1.17.5",
       "endpoints": [
         "https://mcp.jina.ai/v1"
       ],
@@ -1299,7 +1475,7 @@
       "toolCount": 0
     },
     "provenance": {
-      "at": "2026-12-25T14:03:48.057Z",
+      "at": "2026-12-25T23:00:28.593Z",
       "declaredUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,

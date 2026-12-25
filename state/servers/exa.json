@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-25T14:03:48.057Z",
+    "at": "2026-12-25T23:00:28.593Z",
     "declaredUrl": "https://mcp.exa.ai/mcp",
     "observedUrl": "https://mcp.exa.ai/mcp",
     "urlMatchesDeclared": true,
@@ -25,7 +25,7 @@
     {
       "name": "web_fetch_exa",
       "title": "Fetch Web Pages",
-      "description": "Read a webpage's content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\n\nBest for: Extracting content from known URLs. Batch multiple URLs in one call.\nReturns: Clean text and metadata for each page. A page that does not fit ends with a note giving the offset to read the next part from.",
+      "description": "Read a webpage's content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\n\nBest for: Extracting content from known URLs. Batch multiple URLs in one call.\nReturns: Page text or passages relevant to your query, with metadata. If page text does not fit, use the offset at the end to read the next part.",
       "inputSchema": {
         "type": "object",
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -37,8 +37,12 @@
               "type": "string"
             }
           },
+          "query": {
+            "description": "For long pages, describe what to find. Returns relevant passages instead of consecutive text. Omit offset when using query.",
+            "type": "string"
+          },
           "maxCharacters": {
-            "description": "Maximum characters per page (default: 20000). A call returns at most 40,000 bytes of page text, split evenly across its URLs.",
+            "description": "Maximum characters per page (default: 20000). A call returns at most 40,000 bytes of page text, shared across its URLs.",
             "type": "number",
             "minimum": 1
           },
@@ -60,7 +64,7 @@
         "openWorldHint": true,
         "idempotentHint": true
       },
-      "schemaFingerprint": "82b082d44840f7fb"
+      "schemaFingerprint": "bbb8f955d023a031"
     },
     {
       "name": "web_search_exa",
@@ -103,14 +107,14 @@
     }
   ],
   "toolCount": 2,
-  "fingerprint": "f5c78572afa694b0",
+  "fingerprint": "a7651616ef9d07a6",
   "lastGood": {
-    "at": "2026-12-25T14:03:48.057Z",
+    "at": "2026-12-25T23:00:28.593Z",
     "tools": [
       {
         "name": "web_fetch_exa",
         "title": "Fetch Web Pages",
-        "description": "Read a webpage's content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\n\nBest for: Extracting content from known URLs. Batch multiple URLs in one call.\nReturns: Clean text and metadata for each page. A page that does not fit ends with a note giving the offset to read the next part from.",
+        "description": "Read a webpage's content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\n\nBest for: Extracting content from known URLs. Batch multiple URLs in one call.\nReturns: Page text or passages relevant to your query, with metadata. If page text does not fit, use the offset at the end to read the next part.",
         "inputSchema": {
           "type": "object",
           "$schema": "http://json-schema.org/draft-07/schema#",
@@ -122,8 +126,12 @@
                 "type": "string"
               }
             },
+            "query": {
+              "description": "For long pages, describe what to find. Returns relevant passages instead of consecutive text. Omit offset when using query.",
+              "type": "string"
+            },
             "maxCharacters": {
-              "description": "Maximum characters per page (default: 20000). A call returns at most 40,000 bytes of page text, split evenly across its URLs.",
+              "description": "Maximum characters per page (default: 20000). A call returns at most 40,000 bytes of page text, shared across its URLs.",
               "type": "number",
               "minimum": 1
             },
@@ -145,7 +153,7 @@
           "openWorldHint": true,
           "idempotentHint": true
         },
-        "schemaFingerprint": "82b082d44840f7fb"
+        "schemaFingerprint": "bbb8f955d023a031"
       },
       {
         "name": "web_search_exa",
@@ -187,24 +195,24 @@
         "schemaFingerprint": "ea70b6dbd4ca5363"
       }
     ],
-    "fingerprint": "f5c78572afa694b0",
+    "fingerprint": "a7651616ef9d07a6",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-25T14:03:48.057Z",
-  "lastOkAt": "2026-12-25T14:03:48.057Z",
-  "lastChangedAt": "2026-12-08T02:11:43.751Z",
-  "changeCount": 2,
+  "lastCheckedAt": "2026-12-25T23:00:28.593Z",
+  "lastOkAt": "2026-12-25T23:00:28.593Z",
+  "lastChangedAt": "2026-12-25T23:00:28.593Z",
+  "changeCount": 3,
   "card": {
     "id": "exa",
     "cardUrl": "https://mcp.exa.ai/.well-known/mcp/server-card.json",
-    "at": "2026-12-25T14:03:48.057Z",
+    "at": "2026-12-25T23:00:28.593Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "absent",
     "error": "HTTP 404",
     "card": null,
     "provenance": {
-      "at": "2026-12-25T14:03:48.057Z",
+      "at": "2026-12-25T23:00:28.593Z",
       "declaredUrl": "https://mcp.exa.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.exa.ai/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
