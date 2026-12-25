@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-24T23:01:11.124Z",
+    "at": "2026-12-25T06:16:15.026Z",
     "declaredUrl": "https://mcp.jina.ai/sse",
     "observedUrl": "https://mcp.jina.ai/sse",
     "urlMatchesDeclared": true,
@@ -645,7 +645,7 @@
   "toolCount": 14,
   "fingerprint": "b176c8324d883c2a",
   "lastGood": {
-    "at": "2026-12-24T23:01:11.124Z",
+    "at": "2026-12-25T06:16:15.026Z",
     "tools": [
       {
         "name": "capture_screenshot_url",
@@ -1271,21 +1271,21 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-24T23:01:11.124Z",
-  "lastOkAt": "2026-12-24T23:01:11.124Z",
+  "lastCheckedAt": "2026-12-25T06:16:15.026Z",
+  "lastOkAt": "2026-12-25T06:16:15.026Z",
   "lastChangedAt": "2026-12-22T14:13:38.785Z",
   "changeCount": 8,
   "card": {
     "id": "jina",
     "cardUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
-    "at": "2026-12-24T23:01:11.124Z",
+    "at": "2026-12-25T06:16:15.026Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
     "card": {
       "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
       "name": "ai.jina/mcp",
-      "version": "1.17.2",
+      "version": "1.17.3",
       "endpoints": [
         "https://mcp.jina.ai/v1"
       ],
@@ -1299,7 +1299,7 @@
       "toolCount": 0
     },
     "provenance": {
-      "at": "2026-12-24T23:01:11.124Z",
+      "at": "2026-12-25T06:16:15.026Z",
       "declaredUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
