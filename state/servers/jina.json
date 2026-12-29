@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2026-12-28T22:35:33.620Z",
+    "at": "2026-12-29T07:17:11.045Z",
     "declaredUrl": "https://mcp.jina.ai/sse",
     "observedUrl": "https://mcp.jina.ai/sse",
     "urlMatchesDeclared": true,
@@ -175,35 +175,6 @@
         "openWorldHint": false
       },
       "schemaFingerprint": "b2331d55e0831338"
-    },
-    {
-      "name": "deep_research",
-      "title": "Deep Research",
-      "description": "Run a multi-step research agent over the web and return one cited Markdown answer. Takes up to several minutes and costs more than search_web or read_url; use for multi-hop research questions, not simple lookups.",
-      "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "type": "object",
-        "properties": {
-          "query": {
-            "type": "string",
-            "minLength": 1,
-            "description": "The research question to answer."
-          }
-        },
-        "required": [
-          "query"
-        ],
-        "additionalProperties": false
-      },
-      "outputSchema": null,
-      "annotations": {
-        "title": "Deep Research",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "schemaFingerprint": "f8d206e3a189ed04"
     },
     {
       "name": "extract_pdf",
@@ -759,10 +730,10 @@
       "schemaFingerprint": "a5f683bc86609858"
     }
   ],
-  "toolCount": 15,
-  "fingerprint": "51caaf74f1e2e470",
+  "toolCount": 14,
+  "fingerprint": "c0443717e9163f8f",
   "lastGood": {
-    "at": "2026-12-28T22:35:33.620Z",
+    "at": "2026-12-29T07:17:11.045Z",
     "tools": [
       {
         "name": "capture_screenshot_url",
@@ -917,35 +888,6 @@
           "openWorldHint": false
         },
         "schemaFingerprint": "b2331d55e0831338"
-      },
-      {
-        "name": "deep_research",
-        "title": "Deep Research",
-        "description": "Run a multi-step research agent over the web and return one cited Markdown answer. Takes up to several minutes and costs more than search_web or read_url; use for multi-hop research questions, not simple lookups.",
-        "inputSchema": {
-          "$schema": "http://json-schema.org/draft-07/schema#",
-          "type": "object",
-          "properties": {
-            "query": {
-              "type": "string",
-              "minLength": 1,
-              "description": "The research question to answer."
-            }
-          },
-          "required": [
-            "query"
-          ],
-          "additionalProperties": false
-        },
-        "outputSchema": null,
-        "annotations": {
-          "title": "Deep Research",
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "idempotentHint": true,
-          "openWorldHint": true
-        },
-        "schemaFingerprint": "f8d206e3a189ed04"
       },
       {
         "name": "extract_pdf",
@@ -1501,25 +1443,25 @@
         "schemaFingerprint": "a5f683bc86609858"
       }
     ],
-    "fingerprint": "51caaf74f1e2e470",
+    "fingerprint": "c0443717e9163f8f",
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2026-12-28T22:35:33.620Z",
-  "lastOkAt": "2026-12-28T22:35:33.620Z",
-  "lastChangedAt": "2026-12-27T05:54:17.758Z",
-  "changeCount": 10,
+  "lastCheckedAt": "2026-12-29T07:17:11.045Z",
+  "lastOkAt": "2026-12-29T07:17:11.045Z",
+  "lastChangedAt": "2026-12-29T07:17:11.045Z",
+  "changeCount": 11,
   "card": {
     "id": "jina",
     "cardUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
-    "at": "2026-12-28T22:35:33.620Z",
+    "at": "2026-12-29T07:17:11.045Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
     "card": {
       "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
       "name": "ai.jina/mcp",
-      "version": "1.18.1",
+      "version": "1.18.2",
       "endpoints": [
         "https://mcp.jina.ai/v1"
       ],
@@ -1533,7 +1475,7 @@
       "toolCount": 0
     },
     "provenance": {
-      "at": "2026-12-28T22:35:33.620Z",
+      "at": "2026-12-29T07:17:11.045Z",
       "declaredUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
