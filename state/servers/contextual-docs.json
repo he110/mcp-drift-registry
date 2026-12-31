@@ -13,7 +13,7 @@
   "toolCount": 0,
   "fingerprint": null,
   "provenance": {
-    "at": "2026-12-31T06:36:56.093Z",
+    "at": "2026-12-31T19:55:55.277Z",
     "declaredUrl": "https://docs.contextual.ai/mcp",
     "observedUrl": "https://contextual.ai/",
     "urlMatchesDeclared": false,
@@ -131,7 +131,7 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:55:17.881Z",
-  "lastCheckedAt": "2026-12-31T06:36:56.093Z",
+  "lastCheckedAt": "2026-12-31T19:55:55.277Z",
   "lastOkAt": "2026-12-29T20:03:22.036Z",
   "lastChangedAt": "2026-12-30T06:41:17.832Z",
   "changeCount": 3,
@@ -144,13 +144,13 @@
   "card": {
     "id": "contextual-docs",
     "cardUrl": "https://docs.contextual.ai/.well-known/mcp/server-card.json",
-    "at": "2026-12-31T06:36:56.093Z",
+    "at": "2026-12-31T19:55:55.277Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "not_json",
     "error": "Unexpected token '<', \"<!doctype \"... is not valid JSON",
     "card": null,
     "provenance": {
-      "at": "2026-12-31T06:36:56.093Z",
+      "at": "2026-12-31T19:55:55.277Z",
       "declaredUrl": "https://docs.contextual.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://contextual.ai/",
       "urlMatchesDeclared": false,
