@@ -10,7 +10,7 @@
   "protocolVersion": null,
   "serverInfo": null,
   "provenance": {
-    "at": "2027-01-01T19:56:40.821Z",
+    "at": "2027-01-02T06:36:17.757Z",
     "declaredUrl": "https://mcp.jina.ai/sse",
     "observedUrl": "https://mcp.jina.ai/sse",
     "urlMatchesDeclared": true,
@@ -733,7 +733,7 @@
   "toolCount": 14,
   "fingerprint": "c0443717e9163f8f",
   "lastGood": {
-    "at": "2027-01-01T19:56:40.821Z",
+    "at": "2027-01-02T06:36:17.757Z",
     "tools": [
       {
         "name": "capture_screenshot_url",
@@ -1447,14 +1447,14 @@
     "protocolVersion": null
   },
   "firstSeenAt": "2026-09-09T10:24:48.004Z",
-  "lastCheckedAt": "2027-01-01T19:56:40.821Z",
-  "lastOkAt": "2027-01-01T19:56:40.821Z",
+  "lastCheckedAt": "2027-01-02T06:36:17.757Z",
+  "lastOkAt": "2027-01-02T06:36:17.757Z",
   "lastChangedAt": "2026-12-29T07:17:11.045Z",
   "changeCount": 11,
   "card": {
     "id": "jina",
     "cardUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
-    "at": "2027-01-01T19:56:40.821Z",
+    "at": "2027-01-02T06:36:17.757Z",
     "cardPath": "/.well-known/mcp/server-card.json",
     "status": "ok",
     "error": null,
@@ -1475,7 +1475,7 @@
       "toolCount": 0
     },
     "provenance": {
-      "at": "2027-01-01T19:56:40.821Z",
+      "at": "2027-01-02T06:36:17.757Z",
       "declaredUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "observedUrl": "https://mcp.jina.ai/.well-known/mcp/server-card.json",
       "urlMatchesDeclared": true,
